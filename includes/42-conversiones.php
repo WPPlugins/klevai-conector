@@ -325,7 +325,7 @@ function klevai_conversiones_encolar() {
 	$meta_valido = ( '' !== $meta_id && preg_match( '/^\d{10,20}$/', $meta_id ) );
 
 	if ( $meta_valido ) {
-		wp_register_script( 'klevai-meta', false );
+		wp_register_script( 'klevai-meta', false, array(), KLEVAI_VERSION, false );
 		wp_enqueue_script( 'klevai-meta' );
 		wp_add_inline_script(
 			'klevai-meta',
@@ -336,7 +336,7 @@ function klevai_conversiones_encolar() {
 
 	$tiene_eventos = ( $ads_valido && ( '' !== $etiqueta_contacto || '' !== $etiqueta_llamada ) ) || $meta_valido;
 	if ( $tiene_eventos ) {
-		wp_register_script( 'klevai-conversiones-eventos', false, array(), null, true );
+		wp_register_script( 'klevai-conversiones-eventos', false, array(), KLEVAI_VERSION, true );
 		wp_enqueue_script( 'klevai-conversiones-eventos' );
 		wp_add_inline_script(
 			'klevai-conversiones-eventos',

@@ -8,6 +8,7 @@ $klevai_opciones = array(
     'klevai_registro_ultimo',
     'klevai_conexion',
     'klevai_verificacion',
+    'klevai_analytics_id',
     'klevai_schema_sitio',
     'klevai_redirecciones',
     'klevai_hreflang',
@@ -15,6 +16,17 @@ $klevai_opciones = array(
     'klevai_indexnow_cola',
     'klevai_chat',
     'klevai_ultimo_error',
+    'klevai_robots',
+    'klevai_llms',
+    'klevai_woo_schema',
+    'klevai_conv_google_ads',
+    'klevai_conv_meta',
+    'klevai_formularios',
+    'klevai_formularios_webhook',
+    'klevai_404',
+    'klevai_404_activo',
+    'klevai_sugerencias',
+    'klevai_cache_ultima',
 );
 
 foreach ( $klevai_opciones as $klevai_opcion ) {
@@ -22,6 +34,7 @@ foreach ( $klevai_opciones as $klevai_opcion ) {
 }
 
 wp_clear_scheduled_hook( 'klevai_indexnow_enviar' );
+wp_clear_scheduled_hook( 'klevai_contactos_limpiar' );
 
 // Las landings creadas por klevAI son páginas normales de la web: se conservan.
 // Solo se quitan las marcas internas del plugin.
@@ -35,4 +48,22 @@ $klevai_metas = array(
 
 foreach ( $klevai_metas as $klevai_meta ) {
     delete_post_meta_by_key( $klevai_meta );
+}
+
+// Título, descripción y noindex de categorías que puso klevAI cuando la web no tiene plugin de SEO.
+foreach ( array( '_klevai_title', '_klevai_description', '_klevai_noindex' ) as $klevai_meta ) {
+    delete_metadata( 'term', 0, $klevai_meta, '', true );
+}
+
+// Contactos de formularios guardados por el plugin (datos personales): se borran del todo.
+$klevai_contactos = get_posts(
+    array(
+        'post_type'   => 'klevai_contacto',
+        'post_status' => array_merge( array_keys( get_post_stati() ), array( 'trash', 'auto-draft', 'inherit' ) ),
+        'numberposts' => -1,
+        'fields'      => 'ids',
+    )
+);
+foreach ( $klevai_contactos as $klevai_contacto ) {
+    wp_delete_post( $klevai_contacto, true );
 }

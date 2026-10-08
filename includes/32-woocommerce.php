@@ -315,11 +315,8 @@ function klevai_woo_imprimir_schema() {
 		return;
 	}
 
-	$json = wp_json_encode( $datos, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE );
-	if ( ! is_string( $json ) ) {
-		return;
-	}
-
-	echo '<script type="application/ld+json">' . $json . '</script>' . "\n";
+	// Mismo pintado que el resto de datos estructurados (con JSON_HEX_TAG, para que un texto del
+	// producto nunca pueda cerrar la etiqueta <script>).
+	klevai_schema_script( $datos );
 }
 add_action( 'wp_head', 'klevai_woo_imprimir_schema', 5 );

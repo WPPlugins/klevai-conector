@@ -40,7 +40,7 @@ function klevai_plugin_enlace_ajustes( $enlaces ) {
 
 add_action( 'admin_enqueue_scripts', 'klevai_ajustes_encolar_css' );
 function klevai_ajustes_encolar_css( $hook ) {
-	if ( 'settings_page_klevai-conector' !== $hook ) {
+	if ( 'settings_page_klevai-conector' !== $hook && 'index.php' !== $hook ) {
 		return;
 	}
 
@@ -574,6 +574,11 @@ function klevai_pagina_ajustes() {
 								} else {
 									echo esc_html( $objeto );
 								}
+							} elseif ( preg_match( '/^term:(\d+)$/', $objeto, $coincidencias ) ) {
+								$termino = get_term( absint( $coincidencias[1] ) );
+								echo esc_html( $termino instanceof WP_Term ? $termino->name : $objeto );
+							} elseif ( in_array( $objeto, array( 'sitio', 'imagenes', 'klevai_formularios', 'woocommerce:product-schema' ), true ) ) {
+								echo esc_html( 'imagenes' === $objeto ? __( 'Images', 'klevai-conector' ) : __( 'Whole site', 'klevai-conector' ) );
 							} else {
 								echo esc_html( $objeto );
 							}
@@ -603,7 +608,15 @@ function klevai_pagina_ajustes() {
 
 		<h2 class="klevai-titulo"><?php echo esc_html__( 'What klevAI can do', 'klevai-conector' ); ?></h2>
 		<?php if ( function_exists( 'klevai_acciones_registradas' ) ) : ?>
-			<?php $acciones = array_keys( klevai_acciones_registradas() ); ?>
+			<?php
+			// Solo lo que klevAI puede hacer; quitar, apagar o deshacer va en el registro, no aquí.
+			$acciones = array_filter(
+				array_keys( klevai_acciones_registradas() ),
+				function ( $accion ) {
+					return ! preg_match( '/(_quitar|\.quitar|\.desactivar|_desactivar)$/', $accion ) && 'panel.sugerencias' !== $accion;
+				}
+			);
+			?>
 			<?php if ( empty( $acciones ) ) : ?>
 				<p><?php echo esc_html__( 'No actions are available right now.', 'klevai-conector' ); ?></p>
 			<?php else : ?>

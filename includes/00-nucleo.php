@@ -168,7 +168,8 @@ function klevai_limpiar_json( $valor, $nivel = 0 ) {
     $limpio = array();
 
     foreach ( $valor as $clave => $contenido ) {
-        if ( ! is_string( $clave ) || ! preg_match( '/^[@A-Za-z0-9_]{1,60}$/', $clave ) ) {
+        // Las listas (claves 0, 1, 2…) también valen: FAQPage, BreadcrumbList, Menu o HowTo las usan.
+        if ( ! is_int( $clave ) && ( ! is_string( $clave ) || ! preg_match( '/^[@A-Za-z0-9_]{1,60}$/', $clave ) ) ) {
             continue;
         }
 
@@ -195,8 +196,12 @@ function klevai_limpiar_json( $valor, $nivel = 0 ) {
         }
     }
 
+    if ( $limpio && array_keys( $limpio ) === array_filter( array_keys( $limpio ), 'is_int' ) ) {
+        $limpio = array_values( $limpio );
+    }
+
     $json = wp_json_encode( $limpio );
-    if ( ! is_string( $json ) || strlen( $json ) > 20000 ) {
+    if ( ! is_string( $json ) || strlen( $json ) > 60000 ) {
         return new WP_Error( 'klevai_json', __( 'JSON result is too large.', 'klevai-conector' ), array( 'status' => 400 ) );
     }
 

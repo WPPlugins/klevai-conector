@@ -170,7 +170,8 @@ function klevai_llms_template_redirect() {
         if (is_string( $texto ) && '' !== trim( $texto )) {
             status_header(200);
             header('Content-Type: text/plain; charset=utf-8');
-            echo wp_strip_all_tags($texto);
+            // Texto plano (text/plain): no es HTML, así que no se escapa como HTML.
+            echo wp_strip_all_tags($texto); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
             exit;
         }
         status_header(404);

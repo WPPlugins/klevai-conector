@@ -267,9 +267,10 @@ function klevai_enlaces_aplicar( $campos ) {
     }
 
     $resumen = sprintf(
+        /* translators: 1: number of links added, 2: number of texts not found in the post. */
         _n(
-            '%d link added, %d not found',
-            '%d links added, %d not found',
+            '%1$d link added, %2$d not found',
+            '%1$d links added, %2$d not found',
             $anadidos,
             'klevai-conector'
         ),

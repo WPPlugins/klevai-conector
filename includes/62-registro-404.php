@@ -59,7 +59,7 @@ function klevai_404_dominio_referer() {
 		return '';
 	}
 
-	$referer = wp_unslash( $_SERVER['HTTP_REFERER'] );
+	$referer = esc_url_raw( wp_unslash( $_SERVER['HTTP_REFERER'] ) );
 
 	if ( ! is_string( $referer ) || '' === $referer ) {
 		return '';
@@ -165,7 +165,7 @@ function klevai_404_registrar() {
 		return;
 	}
 
-	$uri = wp_unslash( $_SERVER['REQUEST_URI'] );
+	$uri = sanitize_text_field( wp_unslash( $_SERVER['REQUEST_URI'] ) );
 
 	if ( ! is_string( $uri ) || '' === $uri ) {
 		return;

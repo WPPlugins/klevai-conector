@@ -1,15 +1,14 @@
 === klevAI Conector ===
 Contributors: klevai
-Tags: seo, schema, structured data, search console, local seo
+Tags: seo, local seo, woocommerce, schema, google ads
 Requires at least: 6.2
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.3.0
+Stable tag: 1.4.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Let klevAI manage your SEO fields, structured data and Google verification, with a change log you can undo.
-It can also fix your robots.txt and publish an llms.txt, always with an Undo button.
+Let klevAI improve your SEO, products, categories and Google tools, and bring your form contacts to klevAI. Every change can be undone.
 
 == Description ==
 
@@ -27,21 +26,40 @@ password for klevAI when you approve the connection, and you can revoke it whene
 
 Only the actions listed in Settings → klevAI:
 
-* SEO title, meta description, focus keyword, canonical URL, noindex and social image, written
-  with the fields of Yoast SEO, Rank Math or All in One SEO, and directly when your site has no
-  SEO plugin.
+* SEO title, meta description, focus keyword, canonical URL, noindex and social image of posts,
+  pages and WooCommerce products, written with the fields of Yoast SEO, Rank Math or All in One
+  SEO, and directly when your site has no SEO plugin.
+* SEO title, description and noindex of categories, tags and product categories.
+* Internal links: klevAI turns text that is already in a post into a link to another page of your
+  own site, so your important pages get more strength.
 * Alternative text of your images, so search engines and screen readers understand them.
-* Structured data for questions and answers (FAQPage), articles (Article), navigation
-  (BreadcrumbList) and local businesses (LocalBusiness or Restaurant).
-* Verification tags for Google Search Console and Bing.
+* Structured data: questions and answers, articles, navigation, services, events, restaurant
+  menus, videos, how-to guides, products and many kinds of local business. On WooCommerce stores,
+  klevAI completes the product data with brand, SKU, description and image.
+* Verification tags for Google Search Console and Bing, and the Google Analytics tag.
+* Google Ads conversion tag and Meta pixel, counting form submissions, calls and WhatsApp clicks
+  (only if you turn them on from klevAI).
+* Contacts from your forms (Contact Form 7, WPForms, Gravity Forms, Elementor Pro, Fluent Forms and
+  Ninja Forms) delivered to klevAI as soon as someone sends a form (only if you turn it on).
+* A list of addresses that give a "not found" (404) error, so klevAI can redirect them to the
+  right page (only if you turn it on).
 * Landing pages for your ads, published as real pages of your site with a full-screen template.
 * 301 and 302 redirects, hreflang links between pages in different languages (also next to
   Polylang and WPML), and IndexNow notifications when you publish (only if you turn it on).
 * Elementor Pro header and footer display conditions, so each page shows them in its own
   language.
 * The klevAI chat on your site, without copying any code.
+* robots.txt rules and an llms.txt file for AI search engines.
 * A read-only SEO health report: versions, SEO plugin, sitemap, pages without title or
   description, images without alternative text and broken internal links.
+
+After each change, the plugin clears the cache of WP Rocket, LiteSpeed Cache, W3 Total Cache,
+WP Super Cache, WP Fastest Cache, SiteGround Optimizer and others, so you see it straight away.
+
+= See what klevAI has done =
+
+Settings → klevAI and a box in your WordPress Dashboard show how many improvements klevAI has made
+in the last 30 days.
 
 = Every change can be undone =
 
@@ -52,7 +70,7 @@ back.
 = What the plugin never does =
 
 The plugin never runs code sent from outside, never edits files of your theme or your plugins,
-and never installs anything on your site.
+and never installs anything on your site. It comes in English and Spanish.
 
 To connect the plugin you need a klevAI account.
 
@@ -71,8 +89,7 @@ Yes. The plugin works together with klevAI, so you need an account to connect th
 
 = What can klevAI change on my site? =
 
-Only the actions listed in Settings → klevAI: SEO fields, structured data and verification
-tags. Nothing else.
+Only the actions listed in Settings → klevAI. Nothing else, and every change can be undone.
 
 = Can I undo a change? =
 
@@ -95,7 +112,8 @@ Open Graph data itself.
 
 Service: klevAI (https://landing.klevai.es/).
 
-The plugin itself does not send any data and does not contact any server on its own.
+The plugin itself does not contact any server on its own, except for the form contacts
+described below, and only if you turn them on.
 
 When you click «Connect with klevAI», your browser opens app.klevai.es with your site address
 so you can log in and approve the connection. WordPress then creates an application password
@@ -111,6 +129,24 @@ Landing pages that klevAI publishes on your site send what a visitor writes in t
 klevAI (`https://<your-page>.klevai.site/enviar`), so your business receives the request. The page
 also tells klevAI when it is visited and when a button is clicked, so you can see how your ads
 perform. No cookies are set and nothing is stored in the visitor's browser.
+
+= Form contacts =
+
+Only if you turn it on from klevAI, when a visitor sends a form on your site (Contact Form 7,
+WPForms, Gravity Forms, Elementor Pro, Fluent Forms or Ninja Forms), the plugin sends what they
+wrote (name, phone, email, message and the other fields of the form, the form name and the page)
+to klevAI (`https://app.klevai.es/l/…`) so your business can answer them. Passwords, card numbers
+and files are never sent. A copy is kept on your site for 30 days and then deleted. The visitor's
+IP address and browser are never stored.
+
+= Google Ads and Meta =
+
+Only if you turn them on from klevAI, the plugin loads the Google tag
+(`https://www.googletagmanager.com/gtag/js`) with your Google Ads conversion ID and the Meta pixel
+(`https://connect.facebook.net/en_US/fbevents.js`) on the public pages of your site, and tells them
+when a form is sent or a phone or WhatsApp link is clicked. Google terms:
+https://policies.google.com/terms · Google privacy: https://policies.google.com/privacy ·
+Meta terms: https://www.facebook.com/legal/terms · Meta privacy: https://www.facebook.com/privacy/policy
 
 = klevAI chat =
 
@@ -129,9 +165,26 @@ Privacy policy: https://landing.klevai.es/?p=privacidad
 
 == Screenshots ==
 
-1. Settings → klevAI: connection status and change log with Undo.
+1. Settings → klevAI: connection status, what klevAI has done in the last 30 days and suggestions.
+2. Change log: every change klevAI made, with an Undo button.
+3. The klevAI box in your WordPress Dashboard.
 
 == Changelog ==
+
+= 1.4.0 =
+* The plugin is now in Spanish.
+* SEO and product structured data for WooCommerce products, and SEO for categories and tags.
+* Internal links inside posts, with undo.
+* Contacts from Contact Form 7, WPForms, Gravity Forms, Elementor Pro, Fluent Forms and Ninja Forms
+  delivered to klevAI.
+* Google Ads conversion tag and Meta pixel.
+* List of "not found" (404) addresses so klevAI can redirect them.
+* More structured data: services, events, menus, videos, how-to guides, products and local
+  business types.
+* The cache is cleared after each change.
+* Settings → klevAI and the Dashboard show what klevAI has done in the last 30 days.
+* Fixed: image descriptions could not be saved.
+* Fixed: questions and answers, navigation and other structured data with lists were saved empty.
 
 = 1.3.0 =
 * klevAI can add the Google Analytics tag to your site (skipped if Site Kit already adds the same one), with undo.
@@ -162,6 +215,9 @@ Privacy policy: https://landing.klevai.es/?p=privacidad
 * First version: connection with klevAI, routes and form.
 
 == Upgrade Notice ==
+
+= 1.4.0 =
+Spanish, WooCommerce, categories, internal links, form contacts, Google Ads and Meta tags, 404 list and cache clearing.
 
 = 1.1.0 =
 Adds landing pages, redirects, hreflang, IndexNow, the klevAI chat and an SEO health report.

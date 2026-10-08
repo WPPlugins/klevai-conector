@@ -1,0 +1,985 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: klevAI Conector\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Domain: klevai-conector\n"
+
+#: includes/00-nucleo.php
+msgid "JSON nesting is too deep."
+msgstr ""
+
+#: includes/00-nucleo.php
+msgid "Invalid JSON."
+msgstr ""
+
+#: includes/00-nucleo.php
+msgid "JSON must be an object."
+msgstr ""
+
+#: includes/00-nucleo.php
+msgid "JSON result is too large."
+msgstr ""
+
+#: includes/00-nucleo.php
+msgid "A list is required."
+msgstr ""
+
+#: includes/00-nucleo.php
+msgid "The list is too long."
+msgstr ""
+
+#: includes/00-nucleo.php
+msgid "Missing required field: %s."
+msgstr ""
+
+#: includes/00-nucleo.php
+msgid "A valid URL is required."
+msgstr ""
+
+#: includes/00-nucleo.php
+msgid "Invalid list value."
+msgstr ""
+
+#: includes/00-nucleo.php
+msgid "HTML is invalid or too large."
+msgstr ""
+
+#: includes/00-nucleo.php
+msgid "Unknown field type."
+msgstr ""
+
+#: includes/00-nucleo.php
+msgid "Unknown action."
+msgstr ""
+
+#: includes/00-nucleo.php
+msgid "Action is not available."
+msgstr ""
+
+#: includes/00-nucleo.php
+msgid "Invalid action result."
+msgstr ""
+
+#: includes/00-nucleo.php
+msgid "Log entry not found."
+msgstr ""
+
+#: includes/00-nucleo.php
+msgid "Action has already been undone."
+msgstr ""
+
+#: includes/00-nucleo.php
+msgid "Action cannot be undone."
+msgstr ""
+
+#: includes/00-nucleo.php
+msgid "Could not undo the action."
+msgstr ""
+
+#: includes/00-nucleo.php
+msgid "Undone: "
+msgstr ""
+
+#: includes/00-nucleo.php
+msgid "Post not found."
+msgstr ""
+
+#: includes/00-nucleo.php
+msgid "Invalid post type."
+msgstr ""
+
+#: includes/00-nucleo.php
+msgid "Post is not editable."
+msgstr ""
+
+#: includes/00-nucleo.php
+msgid "A valid account is required."
+msgstr ""
+
+#: includes/10-ajustes.php
+msgid "Settings"
+msgstr ""
+
+#: includes/10-ajustes.php
+msgid "SEO pages improved"
+msgstr ""
+
+#: includes/10-ajustes.php
+msgid "Images described"
+msgstr ""
+
+#: includes/10-ajustes.php
+msgid "Structured data"
+msgstr ""
+
+#: includes/10-ajustes.php
+msgid "Redirects"
+msgstr ""
+
+#: includes/10-ajustes.php
+msgid "Landing pages"
+msgstr ""
+
+#: includes/10-ajustes.php
+msgid "Other improvements"
+msgstr ""
+
+#: includes/10-ajustes.php
+msgid "SEO title and description"
+msgstr ""
+
+#: includes/10-ajustes.php
+msgid "Category SEO"
+msgstr ""
+
+#: includes/10-ajustes.php
+msgid "Image descriptions"
+msgstr ""
+
+#: includes/10-ajustes.php
+msgid "Search engine verification"
+msgstr ""
+
+#: includes/10-ajustes.php
+msgid "Verification removed"
+msgstr ""
+
+#: includes/10-ajustes.php
+msgid "Google Analytics tag"
+msgstr ""
+
+#: includes/10-ajustes.php includes/40-google.php
+msgid "Google Analytics tag removed"
+msgstr ""
+
+#: includes/10-ajustes.php
+msgid "Structured data on a page"
+msgstr ""
+
+#: includes/10-ajustes.php
+msgid "Structured data removed"
+msgstr ""
+
+#: includes/10-ajustes.php
+msgid "Business structured data"
+msgstr ""
+
+#: includes/10-ajustes.php
+msgid "Business structured data removed"
+msgstr ""
+
+#: includes/10-ajustes.php
+msgid "Product structured data"
+msgstr ""
+
+#: includes/10-ajustes.php
+msgid "Product structured data off"
+msgstr ""
+
+#: includes/10-ajustes.php
+msgid "Redirect"
+msgstr ""
+
+#: includes/10-ajustes.php
+msgid "Redirect removed"
+msgstr ""
+
+#: includes/10-ajustes.php
+msgid "Landing page published"
+msgstr ""
+
+#: includes/10-ajustes.php
+msgid "Landing page removed"
+msgstr ""
+
+#: includes/10-ajustes.php
+msgid "Language versions linked"
+msgstr ""
+
+#: includes/10-ajustes.php
+msgid "Language links removed"
+msgstr ""
+
+#: includes/10-ajustes.php
+msgid "IndexNow on"
+msgstr ""
+
+#: includes/10-ajustes.php
+msgid "IndexNow off"
+msgstr ""
+
+#: includes/10-ajustes.php
+msgid "Pages sent to search engines"
+msgstr ""
+
+#: includes/10-ajustes.php
+msgid "robots.txt rules"
+msgstr ""
+
+#: includes/10-ajustes.php
+msgid "robots.txt rules removed"
+msgstr ""
+
+#: includes/10-ajustes.php
+msgid "llms.txt for AI search"
+msgstr ""
+
+#: includes/10-ajustes.php
+msgid "llms.txt removed"
+msgstr ""
+
+#: includes/10-ajustes.php
+msgid "Header and footer per language"
+msgstr ""
+
+#: includes/10-ajustes.php
+msgid "klevAI chat on"
+msgstr ""
+
+#: includes/10-ajustes.php
+msgid "klevAI chat off"
+msgstr ""
+
+#: includes/10-ajustes.php
+msgid "Internal links"
+msgstr ""
+
+#: includes/10-ajustes.php
+msgid "Form contacts on"
+msgstr ""
+
+#: includes/10-ajustes.php
+msgid "Form contacts off"
+msgstr ""
+
+#: includes/10-ajustes.php
+msgid "404 tracking on"
+msgstr ""
+
+#: includes/10-ajustes.php
+msgid "404 tracking off"
+msgstr ""
+
+#: includes/10-ajustes.php
+msgid "Google Ads conversion tag"
+msgstr ""
+
+#: includes/10-ajustes.php includes/42-conversiones.php
+msgid "Google Ads conversion tag removed"
+msgstr ""
+
+#: includes/10-ajustes.php
+msgid "Meta pixel"
+msgstr ""
+
+#: includes/10-ajustes.php
+msgid "Meta pixel removed"
+msgstr ""
+
+#: includes/10-ajustes.php
+msgid "Suggestions updated"
+msgstr ""
+
+#: includes/10-ajustes.php
+msgid "klevAI"
+msgstr ""
+
+#: includes/10-ajustes.php
+msgid "klevAI can only make the changes listed below, and you can undo any of them."
+msgstr ""
+
+#: includes/10-ajustes.php
+msgid "Your site has been disconnected from klevAI."
+msgstr ""
+
+#: includes/10-ajustes.php
+msgid "The change has been undone."
+msgstr ""
+
+#: includes/10-ajustes.php
+msgid "The action could not be completed. Please try again."
+msgstr ""
+
+#: includes/10-ajustes.php
+msgid "Application passwords are disabled on this site (often by a security plugin). Enable them to connect klevAI."
+msgstr ""
+
+#: includes/10-ajustes.php
+msgid "Connect your site"
+msgstr ""
+
+#: includes/10-ajustes.php
+msgid "Connect your site so klevAI can manage SEO and Google tools for you. You will be asked to approve the connection in WordPress."
+msgstr ""
+
+#: includes/10-ajustes.php
+msgid "Connect with klevAI"
+msgstr ""
+
+#: includes/10-ajustes.php
+msgid "Connected"
+msgstr ""
+
+#: includes/10-ajustes.php
+msgid "klevAI account:"
+msgstr ""
+
+#: includes/10-ajustes.php
+msgid "WordPress user:"
+msgstr ""
+
+#: includes/10-ajustes.php
+msgid "Connected on:"
+msgstr ""
+
+#: includes/10-ajustes.php
+msgid "Last used:"
+msgstr ""
+
+#: includes/10-ajustes.php
+msgid "never"
+msgstr ""
+
+#: includes/10-ajustes.php
+msgid "%s ago"
+msgstr ""
+
+#: includes/10-ajustes.php
+msgid "klevAI will stop being able to make changes. Continue?"
+msgstr ""
+
+#: includes/10-ajustes.php
+msgid "Disconnect"
+msgstr ""
+
+#: includes/10-ajustes.php
+msgid "In the last 30 days"
+msgstr ""
+
+#: includes/10-ajustes.php
+msgid "klevAI is reviewing your site. You will see the improvements here."
+msgstr ""
+
+#: includes/10-ajustes.php
+msgid "Open klevAI"
+msgstr ""
+
+#: includes/10-ajustes.php
+msgid "Get more from klevAI"
+msgstr ""
+
+#: includes/10-ajustes.php
+msgid "Learn more"
+msgstr ""
+
+#: includes/10-ajustes.php
+msgid "Connect Google and Meta"
+msgstr ""
+
+#: includes/10-ajustes.php
+msgid "Read-only: your marketing team can see your results, never change anything."
+msgstr ""
+
+#: includes/10-ajustes.php
+msgid "Open klevAI connections"
+msgstr ""
+
+#: includes/10-ajustes.php
+msgid "Change log"
+msgstr ""
+
+#: includes/10-ajustes.php
+msgid "No changes yet."
+msgstr ""
+
+#: includes/10-ajustes.php
+msgid "Date"
+msgstr ""
+
+#: includes/10-ajustes.php
+msgid "Action"
+msgstr ""
+
+#: includes/10-ajustes.php
+msgid "Item"
+msgstr ""
+
+#: includes/10-ajustes.php
+msgid "Summary"
+msgstr ""
+
+#: includes/10-ajustes.php
+msgid "User"
+msgstr ""
+
+#: includes/10-ajustes.php
+msgid "Images"
+msgstr ""
+
+#: includes/10-ajustes.php
+msgid "Whole site"
+msgstr ""
+
+#: includes/10-ajustes.php
+msgid "Undone"
+msgstr ""
+
+#: includes/10-ajustes.php
+msgid "Undo"
+msgstr ""
+
+#: includes/10-ajustes.php
+msgid "What klevAI can do"
+msgstr ""
+
+#: includes/10-ajustes.php
+msgid "No actions are available right now."
+msgstr ""
+
+#: includes/10-ajustes.php
+msgid "You are not allowed to do that."
+msgstr ""
+
+#: includes/10-ajustes.php
+msgid "%d suggestion updated"
+msgid_plural "%d suggestions updated"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/12-escritorio.php
+msgid "Connect your site with klevAI"
+msgstr ""
+
+#: includes/12-escritorio.php
+msgid "improvements in the last 30 days"
+msgstr ""
+
+#: includes/12-escritorio.php
+msgid "Open Settings"
+msgstr ""
+
+#: includes/20-seo.php includes/22-terminos.php
+msgid "Unknown SEO plugin."
+msgstr ""
+
+#: includes/20-seo.php
+msgid "AIOSEO model not found."
+msgstr ""
+
+#: includes/20-seo.php
+msgid "Missing post ID."
+msgstr ""
+
+#: includes/20-seo.php
+msgid "AIOSEO is not available."
+msgstr ""
+
+#: includes/20-seo.php includes/22-terminos.php
+msgid "SEO updated on \"%1$s\": %2$s"
+msgstr ""
+
+#: includes/22-terminos.php
+msgid "Missing term ID."
+msgstr ""
+
+#: includes/22-terminos.php
+msgid "Invalid taxonomy."
+msgstr ""
+
+#: includes/22-terminos.php
+msgid "Term not found."
+msgstr ""
+
+#: includes/22-terminos.php
+msgid "Invalid term data for undo."
+msgstr ""
+
+#: includes/22-terminos.php
+msgid "Terms not found."
+msgstr ""
+
+#: includes/24-enlaces.php
+msgid "The post is not valid."
+msgstr ""
+
+#: includes/24-enlaces.php
+msgid "You must send between 1 and 10 links."
+msgstr ""
+
+#: includes/24-enlaces.php
+msgid "No internal links could be added."
+msgstr ""
+
+#: includes/24-enlaces.php
+msgid "%1$d link added, %2$d not found"
+msgid_plural "%1$d links added, %2$d not found"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/30-schema.php
+msgid "Missing field: %s"
+msgstr ""
+
+#: includes/30-schema.php
+msgid "That structured data type is not allowed."
+msgstr ""
+
+#: includes/30-schema.php
+msgid "The structured data has to be an object."
+msgstr ""
+
+#: includes/30-schema.php
+msgid "Structured data (%1$s) set on \"%2$s\""
+msgstr ""
+
+#: includes/30-schema.php
+msgid "There is no structured data of that type on this post."
+msgstr ""
+
+#: includes/30-schema.php
+msgid "Structured data (%1$s) removed from \"%2$s\""
+msgstr ""
+
+#: includes/30-schema.php
+msgid "Missing post."
+msgstr ""
+
+#: includes/30-schema.php
+msgid "Site structured data (%1$s) set as \"%2$s\""
+msgstr ""
+
+#: includes/30-schema.php
+msgid "There is no site structured data with that key."
+msgstr ""
+
+#: includes/30-schema.php
+msgid "Site structured data removed: \"%s\""
+msgstr ""
+
+#: includes/32-woocommerce.php
+msgid "WooCommerce is not active."
+msgstr ""
+
+#: includes/32-woocommerce.php
+msgid "Product structured data enabled."
+msgstr ""
+
+#: includes/32-woocommerce.php
+msgid "Product structured data disabled."
+msgstr ""
+
+#: includes/40-google.php
+msgid "Unknown verification service."
+msgstr ""
+
+#: includes/40-google.php
+msgid "That verification code is not valid."
+msgstr ""
+
+#: includes/40-google.php
+msgid "Bing verification tag added"
+msgstr ""
+
+#: includes/40-google.php
+msgid "Google Search Console verification tag added"
+msgstr ""
+
+#: includes/40-google.php
+msgid "That verification tag was not there."
+msgstr ""
+
+#: includes/40-google.php
+msgid "Verification tag removed"
+msgstr ""
+
+#: includes/40-google.php
+msgid "That Google Analytics ID is not valid."
+msgstr ""
+
+#: includes/40-google.php
+msgid "Google Analytics tag updated"
+msgstr ""
+
+#: includes/40-google.php
+msgid "That Google Analytics tag was not there."
+msgstr ""
+
+#: includes/42-conversiones.php
+msgid "That Google Ads conversion ID is not valid."
+msgstr ""
+
+#: includes/42-conversiones.php
+msgid "That conversion label is not valid."
+msgstr ""
+
+#: includes/42-conversiones.php
+msgid "Google Ads conversion tag updated"
+msgstr ""
+
+#: includes/42-conversiones.php
+msgid "That Google Ads conversion tag was not there."
+msgstr ""
+
+#: includes/42-conversiones.php
+msgid "That Meta pixel ID is not valid."
+msgstr ""
+
+#: includes/42-conversiones.php
+msgid "Meta pixel tag updated"
+msgstr ""
+
+#: includes/42-conversiones.php
+msgid "That Meta pixel tag was not there."
+msgstr ""
+
+#: includes/42-conversiones.php
+msgid "Meta pixel tag removed"
+msgstr ""
+
+#: includes/45-archivos.php
+msgid "Your site has a physical robots.txt file, so it cannot be changed from WordPress."
+msgstr ""
+
+#: includes/45-archivos.php
+msgid "The llms.txt text cannot be empty."
+msgstr ""
+
+#: includes/46-formularios.php
+msgid "Form contacts"
+msgstr ""
+
+#: includes/46-formularios.php
+msgid "Form contact"
+msgstr ""
+
+#: includes/46-formularios.php
+msgid "WPForms form"
+msgstr ""
+
+#: includes/46-formularios.php
+msgid "Gravity Forms form"
+msgstr ""
+
+#: includes/46-formularios.php
+msgid "Elementor Pro form"
+msgstr ""
+
+#: includes/46-formularios.php
+msgid "Fluent Forms form"
+msgstr ""
+
+#: includes/46-formularios.php
+msgid "Ninja Forms form"
+msgstr ""
+
+#: includes/46-formularios.php
+msgid "Webhook URL must start with https://app.klevai.es/l/"
+msgstr ""
+
+#: includes/46-formularios.php
+msgid "Forms turned on."
+msgstr ""
+
+#: includes/46-formularios.php
+msgid "Forms turned off."
+msgstr ""
+
+#: includes/50-landings.php
+msgid "A route is required."
+msgstr ""
+
+#: includes/50-landings.php
+msgid "The route must not start or end with a slash."
+msgstr ""
+
+#: includes/50-landings.php
+msgid "The route must contain between 1 and 3 segments."
+msgstr ""
+
+#: includes/50-landings.php
+msgid "The route can only contain lowercase letters, numbers and dashes."
+msgstr ""
+
+#: includes/50-landings.php
+msgid "The route cannot start with \"wp-\"."
+msgstr ""
+
+#: includes/50-landings.php
+msgid "The measurement slug is invalid."
+msgstr ""
+
+#: includes/50-landings.php
+msgid "The parent page of this route does not exist."
+msgstr ""
+
+#: includes/50-landings.php
+msgid "Another page already uses this route."
+msgstr ""
+
+#: includes/50-landings.php
+msgid "Could not create the landing page."
+msgstr ""
+
+#: includes/50-landings.php
+msgid "Could not update the landing page."
+msgstr ""
+
+#: includes/50-landings.php
+msgid "Landing \"%1$s\" published at /%2$s."
+msgstr ""
+
+#: includes/50-landings.php
+msgid "Could not delete the landing page."
+msgstr ""
+
+#: includes/50-landings.php
+msgid "Could not restore the previous landing content."
+msgstr ""
+
+#: includes/50-landings.php
+msgid "Unknown landing undo operation."
+msgstr ""
+
+#: includes/50-landings.php
+msgid "Landing not found."
+msgstr ""
+
+#: includes/50-landings.php
+msgid "Could not move the landing to the trash."
+msgstr ""
+
+#: includes/50-landings.php
+msgid "Landing moved to the trash."
+msgstr ""
+
+#: includes/50-landings.php
+msgid "Could not recover the landing from the trash."
+msgstr ""
+
+#: includes/50-landings.php
+msgid "klevAI landing (full screen)"
+msgstr ""
+
+#: includes/55-elementor.php
+msgid "Elementor Pro is not active."
+msgstr ""
+
+#: includes/55-elementor.php
+msgid "A template is required."
+msgstr ""
+
+#: includes/55-elementor.php
+msgid "That template was not found."
+msgstr ""
+
+#: includes/55-elementor.php
+msgid "Only header and footer templates can be changed."
+msgstr ""
+
+#: includes/55-elementor.php
+msgid "Too many pages in one change."
+msgstr ""
+
+#: includes/55-elementor.php
+msgid "Add or remove at least one page."
+msgstr ""
+
+#: includes/55-elementor.php
+msgid "Display conditions updated on template \"%1$s\": +%2$d, -%3$d"
+msgstr ""
+
+#: includes/55-elementor.php
+msgid "Could not restore the template."
+msgstr ""
+
+#: includes/60-redirecciones.php
+msgid "The home page cannot be redirected."
+msgstr ""
+
+#: includes/60-redirecciones.php
+msgid "That address is not valid."
+msgstr ""
+
+#: includes/60-redirecciones.php
+msgid "That address belongs to WordPress and cannot be redirected."
+msgstr ""
+
+#: includes/60-redirecciones.php
+msgid "The destination is required."
+msgstr ""
+
+#: includes/60-redirecciones.php
+msgid "The destination must be on this same site."
+msgstr ""
+
+#: includes/60-redirecciones.php
+msgid "The destination must be a path on this site."
+msgstr ""
+
+#: includes/60-redirecciones.php
+msgid "There are too many redirects already."
+msgstr ""
+
+#: includes/60-redirecciones.php
+msgid "Redirect loop or chain"
+msgstr ""
+
+#: includes/60-redirecciones.php
+msgid "Redirect added for /%s"
+msgstr ""
+
+#: includes/60-redirecciones.php
+msgid "That redirect was not there."
+msgstr ""
+
+#: includes/60-redirecciones.php
+msgid "Redirect removed for /%s"
+msgstr ""
+
+#: includes/62-registro-404.php
+msgid "404 tracking is now on"
+msgstr ""
+
+#: includes/62-registro-404.php
+msgid "404 tracking is now off"
+msgstr ""
+
+#: includes/62-registro-404.php
+msgid "The routes list is required."
+msgstr ""
+
+#: includes/70-hreflang.php
+msgid "The list of pages is not valid."
+msgstr ""
+
+#: includes/70-hreflang.php
+msgid "You need to choose the pages of the group."
+msgstr ""
+
+#: includes/70-hreflang.php
+msgid "A group needs between 2 and 20 pages."
+msgstr ""
+
+#: includes/70-hreflang.php
+msgid "One of the pages is not valid."
+msgstr ""
+
+#: includes/70-hreflang.php
+msgid "One of the pages does not exist or is not published."
+msgstr ""
+
+#: includes/70-hreflang.php
+msgid "The language code %s is not valid."
+msgstr ""
+
+#: includes/70-hreflang.php
+msgid "The same page cannot appear twice in a group."
+msgstr ""
+
+#: includes/70-hreflang.php
+msgid "The same language cannot appear twice in a group."
+msgstr ""
+
+#: includes/70-hreflang.php
+msgid "The data of the group is not valid."
+msgstr ""
+
+#: includes/70-hreflang.php
+msgid "The group name can only use letters, numbers and hyphens, up to 40 characters."
+msgstr ""
+
+#: includes/70-hreflang.php
+msgid "The default page has to be one of the pages of the group."
+msgstr ""
+
+#: includes/70-hreflang.php
+msgid "The page \"%s\" already belongs to another group of languages."
+msgstr ""
+
+#: includes/70-hreflang.php
+msgid "Languages linked in group %1$s (%2$d pages)."
+msgstr ""
+
+#: includes/70-hreflang.php
+msgid "The group name is required."
+msgstr ""
+
+#: includes/70-hreflang.php
+msgid "That group of languages does not exist."
+msgstr ""
+
+#: includes/70-hreflang.php
+msgid "Group of languages removed."
+msgstr ""
+
+#: includes/80-indexnow.php
+msgid "IndexNow is already handled by your SEO plugin."
+msgstr ""
+
+#: includes/80-indexnow.php
+msgid "IndexNow activated."
+msgstr ""
+
+#: includes/80-indexnow.php
+msgid "IndexNow deactivated."
+msgstr ""
+
+#: includes/80-indexnow.php
+msgid "Invalid URL list."
+msgstr ""
+
+#: includes/80-indexnow.php
+msgid "At least one URL is required."
+msgstr ""
+
+#: includes/80-indexnow.php
+msgid "Too many URLs (maximum 100)."
+msgstr ""
+
+#: includes/80-indexnow.php
+msgid "All URLs must be HTTPS and from the same host as this site."
+msgstr ""
+
+#: includes/80-indexnow.php
+msgid "%d URL(s) queued for IndexNow."
+msgstr ""
+
+#: includes/80-indexnow.php
+msgid "Search engines cannot be un-notified."
+msgstr ""
+
+#: includes/87-imagenes.php
+msgid "Between 1 and 50 images are required."
+msgstr ""
+
+#: includes/87-imagenes.php
+msgid "No valid image was found to update."
+msgstr ""
+
+#: includes/87-imagenes.php
+msgid "Alternative text set on %d images"
+msgstr ""
+
+#: includes/87-imagenes.php
+msgid "Nothing to undo."
+msgstr ""
+
+#: includes/90-chat.php
+msgid "That chat address is not valid."
+msgstr ""
+
+#: includes/90-chat.php
+msgid "Chat added to the site"
+msgstr ""
+
+#: includes/90-chat.php
+msgid "The chat was not active."
+msgstr ""
+
+#: includes/90-chat.php
+msgid "Chat removed from the site"
+msgstr ""
