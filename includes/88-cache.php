@@ -1,0 +1,226 @@
+<?php
+/**
+ * Vacía la caché del sitio después de cada cambio de klevAI.
+ *
+ * @package klevai-conector
+ */
+
+if ( ! defined( 'ABSPATH' ) ) {
+    exit;
+}
+
+/**
+ * Lista los plugins de caché detectados en el sitio.
+ *
+ * @return array
+ */
+function klevai_cache_detectados() {
+    $detectados = array();
+
+    if ( function_exists( 'rocket_clean_domain' ) || function_exists( 'rocket_clean_post' ) ) {
+        $detectados[] = 'wp-rocket';
+    }
+    if ( false !== has_action( 'litespeed_purge_all' ) || false !== has_action( 'litespeed_purge_post' ) ) {
+        $detectados[] = 'litespeed-cache';
+    }
+    if ( function_exists( 'w3tc_flush_all' ) || function_exists( 'w3tc_flush_post' ) ) {
+        $detectados[] = 'w3-total-cache';
+    }
+    if ( function_exists( 'wp_cache_clear_cache' ) || function_exists( 'wpsc_delete_post_cache' ) ) {
+        $detectados[] = 'wp-super-cache';
+    }
+    if ( false !== has_action( 'wpfc_clear_all_cache' ) || false !== has_action( 'wpfc_clear_post_cache_by_id' ) ) {
+        $detectados[] = 'wp-fastest-cache';
+    }
+    if ( function_exists( 'sg_cachepress_purge_cache' ) ) {
+        $detectados[] = 'siteground-optimizer';
+    }
+    if ( false !== has_action( 'cloudflare_purge_everything' ) || false !== has_action( 'cloudflare_purge_by_url' ) ) {
+        $detectados[] = 'cloudflare';
+    }
+    if ( false !== has_action( 'breeze_clear_all_cache' ) ) {
+        $detectados[] = 'breeze';
+    }
+    if ( false !== has_action( 'wphb_clear_page_cache' ) ) {
+        $detectados[] = 'hummingbird';
+    }
+    return $detectados;
+}
+
+/**
+ * Vacía la caché de la página tocada o de todo el sitio tras un cambio de klevAI.
+ *
+ * @param string $nombre Acción aplicada.
+ * @param array  $datos  Datos de la acción.
+ */
+function klevai_cache_vaciar( $nombre, $datos ) {
+    $datos  = is_array( $datos ) ? $datos : array();
+    $nombre = (string) $nombre;
+
+    // Acciones que no cambian lo que se ve en la web: no hay nada que vaciar.
+    if ( 0 === strpos( $nombre, 'indexnow.' )
+        || 0 === strpos( $nombre, 'formularios.' )
+        || 0 === strpos( $nombre, 'errores404.' )
+        || 'panel.sugerencias' === $nombre ) {
+        return;
+    }
+
+    $post_id  = isset( $datos['post_id'] ) ? absint( $datos['post_id'] ) : 0;
+    $todo     = ( $post_id <= 0 );
+    $vaciadas = array();
+    $fallos   = array();
+
+    // WP Rocket.
+    try {
+        if ( $todo && function_exists( 'rocket_clean_domain' ) ) {
+            rocket_clean_domain();
+            $vaciadas[] = 'wp-rocket';
+        } elseif ( ! $todo && function_exists( 'rocket_clean_post' ) ) {
+            rocket_clean_post( $post_id );
+            $vaciadas[] = 'wp-rocket';
+        }
+    } catch ( \Throwable $e ) {
+        $fallos[] = 'wp-rocket';
+    }
+
+    // LiteSpeed Cache.
+    try {
+        if ( $todo && false !== has_action( 'litespeed_purge_all' ) ) {
+            do_action( 'litespeed_purge_all' );
+            $vaciadas[] = 'litespeed-cache';
+        } elseif ( ! $todo && false !== has_action( 'litespeed_purge_post' ) ) {
+            do_action( 'litespeed_purge_post', $post_id );
+            $vaciadas[] = 'litespeed-cache';
+        }
+    } catch ( \Throwable $e ) {
+        $fallos[] = 'litespeed-cache';
+    }
+
+    // W3 Total Cache.
+    try {
+        if ( $todo && function_exists( 'w3tc_flush_all' ) ) {
+            w3tc_flush_all();
+            $vaciadas[] = 'w3-total-cache';
+        } elseif ( ! $todo && function_exists( 'w3tc_flush_post' ) ) {
+            w3tc_flush_post( $post_id );
+            $vaciadas[] = 'w3-total-cache';
+        }
+    } catch ( \Throwable $e ) {
+        $fallos[] = 'w3-total-cache';
+    }
+
+    // WP Super Cache.
+    try {
+        if ( $todo && function_exists( 'wp_cache_clear_cache' ) ) {
+            wp_cache_clear_cache();
+            $vaciadas[] = 'wp-super-cache';
+        } elseif ( ! $todo && function_exists( 'wpsc_delete_post_cache' ) ) {
+            wpsc_delete_post_cache( $post_id );
+            $vaciadas[] = 'wp-super-cache';
+        }
+    } catch ( \Throwable $e ) {
+        $fallos[] = 'wp-super-cache';
+    }
+
+    // WP Fastest Cache.
+    try {
+        if ( $todo && false !== has_action( 'wpfc_clear_all_cache' ) ) {
+            do_action( 'wpfc_clear_all_cache' );
+            $vaciadas[] = 'wp-fastest-cache';
+        } elseif ( ! $todo && false !== has_action( 'wpfc_clear_post_cache_by_id' ) ) {
+            do_action( 'wpfc_clear_post_cache_by_id', false, $post_id );
+            $vaciadas[] = 'wp-fastest-cache';
+        }
+    } catch ( \Throwable $e ) {
+        $fallos[] = 'wp-fastest-cache';
+    }
+
+    // SiteGround Optimizer.
+    try {
+        if ( function_exists( 'sg_cachepress_purge_cache' ) ) {
+            if ( $todo ) {
+                sg_cachepress_purge_cache();
+            } else {
+                sg_cachepress_purge_cache( get_permalink( $post_id ) );
+            }
+            $vaciadas[] = 'siteground-optimizer';
+        }
+    } catch ( \Throwable $e ) {
+        $fallos[] = 'siteground-optimizer';
+    }
+
+    // Cloudflare (plugin oficial).
+    try {
+        if ( $todo && false !== has_action( 'cloudflare_purge_everything' ) ) {
+            do_action( 'cloudflare_purge_everything' );
+            $vaciadas[] = 'cloudflare';
+        } elseif ( ! $todo && false !== has_action( 'cloudflare_purge_by_url' ) ) {
+            do_action( 'cloudflare_purge_by_url', get_permalink( $post_id ) );
+            $vaciadas[] = 'cloudflare';
+        }
+    } catch ( \Throwable $e ) {
+        $fallos[] = 'cloudflare';
+    }
+
+    // Breeze.
+    try {
+        if ( false !== has_action( 'breeze_clear_all_cache' ) ) {
+            do_action( 'breeze_clear_all_cache' );
+            $vaciadas[] = 'breeze';
+        }
+    } catch ( \Throwable $e ) {
+        $fallos[] = 'breeze';
+    }
+
+    // Hummingbird.
+    try {
+        if ( false !== has_action( 'wphb_clear_page_cache' ) ) {
+            if ( $todo ) {
+                do_action( 'wphb_clear_page_cache' );
+            } else {
+                do_action( 'wphb_clear_page_cache', $post_id );
+            }
+            $vaciadas[] = 'hummingbird';
+        }
+    } catch ( \Throwable $e ) {
+        $fallos[] = 'hummingbird';
+    }
+
+    // Caché de objetos de WordPress: solo la entrada tocada.
+    if ( ! $todo ) {
+        try {
+            clean_post_cache( $post_id );
+        } catch ( \Throwable $e ) {
+            $fallos[] = 'wordpress';
+        }
+    }
+
+    update_option(
+        'klevai_cache_ultima',
+        array(
+            'fecha'    => gmdate( 'c' ),
+            'accion'   => sanitize_text_field( (string) $nombre ),
+            'post_id'  => $post_id,
+            'vaciadas' => $vaciadas,
+            'fallos'   => $fallos,
+        ),
+        false
+    );
+}
+
+// Vacía la caché cada vez que klevAI cambia algo (y también al deshacer).
+add_action( 'klevai_accion_aplicada', 'klevai_cache_vaciar', 10, 2 );
+
+/**
+ * Añade la lista de cachés detectados al estado que lee klevAI.
+ */
+function klevai_cache_estado( $estado ) {
+    if ( ! is_array( $estado ) ) {
+        return $estado;
+    }
+
+    $estado['cache'] = klevai_cache_detectados();
+
+    return $estado;
+}
+add_filter( 'klevai_estado', 'klevai_cache_estado' );

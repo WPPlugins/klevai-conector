@@ -1,0 +1,111 @@
+.klevai-wrap {
+	max-width: 1000px;
+}
+
+.klevai-card {
+	background: #fff;
+	border: 1px solid #c3c4c7;
+	box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+	margin: 16px 0 24px;
+	padding: 16px 20px;
+}
+
+.klevai-card h2 {
+	margin-top: 0;
+}
+
+.klevai-titulo {
+	margin-top: 28px;
+}
+
+.klevai-tabla {
+	margin-top: 8px;
+}
+
+.klevai-tabla th,
+.klevai-tabla td {
+	padding: 8px 12px;
+}
+
+.klevai-tabla th {
+	text-align: left;
+}
+
+.klevai-resumen-total {
+	color: #D9481F;
+	font-size: 2.2rem;
+	font-weight: 700;
+	line-height: 1.1;
+	margin: 8px 0 16px;
+}
+
+.klevai-dash-total {
+	color: #D9481F;
+	font-size: 2.2rem;
+	font-weight: 700;
+	line-height: 1.1;
+	margin: 8px 0 4px;
+}
+
+.klevai-dash-sub {
+	color: #50575e;
+	margin: 0 0 12px;
+	font-size: 0.9rem;
+}
+
+.klevai-dash-lista {
+	margin: 0 0 12px;
+}
+
+.klevai-resumen-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+	gap: 12px;
+	margin: 0 0 20px;
+}
+
+.klevai-ficha {
+	background: #f0f0f1;
+	border: 1px solid #dcdcde;
+	padding: 12px 14px;
+}
+
+.klevai-ficha-numero {
+	display: block;
+	color: #1d2327;
+	font-size: 1.35rem;
+	font-weight: 700;
+	line-height: 1.2;
+}
+
+.klevai-ficha-texto {
+	display: block;
+	color: #50575e;
+}
+
+.klevai-sugerencia + .klevai-sugerencia {
+	border-top: 1px solid #dcdcde;
+	margin-top: 12px;
+	padding-top: 12px;
+}
+
+.klevai-sugerencia h3 {
+	margin: 0 0 4px;
+}
+
+.klevai-sugerencia p:last-child {
+	margin-bottom: 0;
+}
+
+.klevai-boton-principal.button-primary {
+	background: #D9481F;
+	border-color: #D9481F;
+	color: #fff;
+}
+
+.klevai-boton-principal.button-primary:hover,
+.klevai-boton-principal.button-primary:focus {
+	background: #b93a18;
+	border-color: #b93a18;
+	color: #fff;
+}
