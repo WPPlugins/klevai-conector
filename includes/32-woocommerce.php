@@ -26,6 +26,169 @@ function klevai_woo_tipos_editables( $tipos ) {
 add_filter( 'klevai_tipos_editables', 'klevai_woo_tipos_editables' );
 
 /**
+ * Guarda el gclid de Google Ads cuando un cliente entra en la web.
+ */
+function klevai_woo_capturar_gclid_cookie() {
+	if ( is_admin() || empty( $_GET['gclid'] ) ) {
+		return;
+	}
+
+	$bruto = sanitize_text_field( wp_unslash( $_GET['gclid'] ) );
+	$gclid = preg_replace( '/[^A-Za-z0-9_-]/', '', (string) $bruto );
+	$gclid = substr( (string) $gclid, 0, 120 );
+
+	if ( '' === $gclid ) {
+		return;
+	}
+
+	setcookie( 'klevai_gclid', $gclid, time() + 30 * DAY_IN_SECONDS, COOKIEPATH, COOKIE_DOMAIN, is_ssl(), true );
+}
+add_action( 'init', 'klevai_woo_capturar_gclid_cookie' );
+
+/**
+ * Pasa el gclid guardado al pedido al completarse el checkout.
+ */
+function klevai_woo_gclid_pedido( $order_id, $posted_data, $order ) {
+	if ( ! $order instanceof WC_Order ) {
+		return;
+	}
+
+	$gclid = isset( $_COOKIE['klevai_gclid'] ) ? sanitize_text_field( wp_unslash( $_COOKIE['klevai_gclid'] ) ) : '';
+	$gclid = substr( (string) preg_replace( '/[^A-Za-z0-9_-]/', '', (string) $gclid ), 0, 120 );
+
+	if ( '' === $gclid ) {
+		return;
+	}
+
+	$order->update_meta_data( '_klevai_gclid', $gclid );
+	$order->save();
+}
+add_action( 'woocommerce_checkout_order_processed', 'klevai_woo_gclid_pedido', 10, 3 );
+
+// La misma autenticación de la conexión WordPress autoriza la configuración de ventas.
+add_action( 'rest_api_init', function () {
+ register_rest_route( 'klevai/v1', '/ventas-configuracion', array(
+  'methods' => 'POST', 'permission_callback' => 'klevai_puede_gestionar',
+  'callback' => function ( $request ) {
+   $cliente = (string) $request->get_param( 'cliente_id' );
+   $clave = (string) $request->get_param( 'clave' );
+   if ( ! preg_match( '/^[A-Za-z0-9_-]{1,120}$/', $cliente ) || ! preg_match( '/^[A-Za-z0-9_-]{10,200}$/', $clave ) ) {
+    return new WP_Error( 'klevai_datos', 'No se pudo configurar el envío de ventas.', array( 'status' => 400 ) );
+   }
+   update_option( 'klevai_woo_ventas', array( 'cliente_id' => $cliente, 'clave' => $clave ), false );
+   return array( 'ok' => true );
+  },
+ ) );
+} );
+
+/**
+ * Prepara y avisa a klevAI de una venta o un reembolso de WooCommerce.
+ */
+function klevai_woo_preparar_aviso( $order_id, $tipo, $valor = null ) {
+	if ( ! class_exists( 'WooCommerce' ) ) {
+		return null;
+	}
+
+	$order = wc_get_order( $order_id );
+	if ( ! $order ) {
+		return null;
+	}
+
+	$gclid = $order->get_meta( '_klevai_gclid', true );
+	$gclid = $gclid && is_string( $gclid ) ? substr( (string) preg_replace( '/[^A-Za-z0-9_-]/', '', $gclid ), 0, 120 ) : '';
+	$email = is_string( $order->get_billing_email() ) ? sanitize_email( $order->get_billing_email() ) : '';
+
+	if ( 'venta' === $tipo && '' === $gclid && '' === $email ) {
+		return null;
+	}
+
+	$config = get_option( 'klevai_woo_ventas', array() );
+	$cliente_id = isset( $config['cliente_id'] ) ? (string) $config['cliente_id'] : '';
+	$url = 'https://app.klevai.es/api/ads-sync/venta';
+	$clave = isset( $config['clave'] ) ? (string) $config['clave'] : '';
+
+	if ( '' === $cliente_id || '' === $url || '' === $clave ) {
+		update_option( 'klevai_ultimo_error', __( 'WooCommerce sales are not configured yet.', 'klevai-conector' ) );
+		return null;
+	}
+
+	$payload = array(
+		'cliente_id' => $cliente_id,
+		'lead_id'    => (string) $order_id,
+		'order_id'   => (string) $order_id,
+		'gclid'      => $gclid,
+		'email'      => $email,
+		'datos'      => array( 'tipo' => $tipo ),
+		'fecha'      => gmdate( 'c' ),
+	);
+
+	if ( null !== $valor ) {
+		$payload['valor'] = (float) $valor;
+	}
+
+	$http      = new WP_Http();
+	$respuesta = $http->post(
+		$url,
+		array(
+			'headers' => array(
+				'Content-Type' => 'application/json',
+				'x-clave'     => $clave,
+			),
+			'body'    => wp_json_encode( $payload ),
+			'timeout' => 15,
+		)
+	);
+
+	$codigo = is_array( $respuesta ) && isset( $respuesta['response']['code'] ) ? (int) $respuesta['response']['code'] : 500;
+
+	$datos = is_wp_error( $respuesta ) ? null : json_decode( isset( $respuesta['body'] ) ? (string) $respuesta['body'] : '', true );
+	if ( is_wp_error( $respuesta ) || 200 !== $codigo || ! is_array( $datos ) || empty( $datos['ok'] ) || ! empty( $datos['error'] ) ) {
+		update_option( 'klevai_ultimo_error', __( 'Could not send the WooCommerce sale to klevAI.', 'klevai-conector' ) );
+		return null;
+	}
+
+	do_action( 'klevai_woo_venta_avisada', $payload, $order_id, $tipo );
+
+	return $payload;
+}
+
+/**
+ * Aviso cuando un pedido de WooCommerce se completa.
+ */
+function klevai_woo_avisar_completada( $order_id ) {
+	$order = wc_get_order( $order_id );
+	if ( ! $order ) {
+		return;
+	}
+
+	klevai_woo_preparar_aviso( $order_id, 'venta', (float) $order->get_total() - $order->get_total_tax() - $order->get_shipping_total() );
+}
+add_action( 'woocommerce_order_status_completed', 'klevai_woo_avisar_completada', 10, 1 );
+
+/**
+ * Aviso cuando un pedido de WooCommerce se reembolsa.
+ */
+function klevai_woo_avisar_reembolsada( $order_id ) {
+	$order = wc_get_order( $order_id );
+	if ( ! $order ) {
+		return;
+	}
+
+	$total = (float) $order->get_total() - (float) $order->get_total_tax() - (float) $order->get_shipping_total();
+	$reembolso = 0;
+	foreach ( $order->get_refunds() as $refund ) {
+	 foreach ( $refund->get_items( 'line_item' ) as $item ) {
+	  $reembolso += abs( (float) $item->get_total() );
+	 }
+	}
+	$restante  = max( 0, $total - $reembolso );
+	$tipo      = ( $total > 0 && abs( $total - $reembolso ) < 0.01 ) ? 'reembolso_total' : 'reembolso_parcial';
+
+	klevai_woo_preparar_aviso( $order_id, $tipo, $restante );
+}
+add_action( 'woocommerce_order_refunded', 'klevai_woo_avisar_reembolsada', 10, 1 );
+
+/**
  * Registers the WooCommerce schema actions.
  */
 function klevai_woo_registrar_acciones() {

@@ -125,6 +125,10 @@ msgid "Landing pages"
 msgstr "Páginas de anuncios"
 
 #: includes/10-ajustes.php
+msgid "Blog posts"
+msgstr "Entradas del blog"
+
+#: includes/10-ajustes.php
 msgid "Other improvements"
 msgstr "Otras mejoras"
 
@@ -281,6 +285,22 @@ msgid "Meta pixel removed"
 msgstr "Píxel de Meta quitado"
 
 #: includes/10-ajustes.php
+msgid "Blog post created"
+msgstr "Entrada del blog creada"
+
+#: includes/10-ajustes.php
+msgid "Blog post updated"
+msgstr "Entrada del blog actualizada"
+
+#: includes/10-ajustes.php
+msgid "Speed settings"
+msgstr "Ajustes de velocidad"
+
+#: includes/10-ajustes.php
+msgid "Cookie consent for Google tags"
+msgstr "Consentimiento de cookies para las etiquetas de Google"
+
+#: includes/10-ajustes.php
 msgid "Suggestions updated"
 msgstr "Sugerencias actualizadas"
 
@@ -295,6 +315,10 @@ msgstr "klevAI solo puede hacer los cambios de esta lista, y puedes deshacer cua
 #: includes/10-ajustes.php
 msgid "Your site has been disconnected from klevAI."
 msgstr "Tu web se ha desconectado de klevAI."
+
+#: includes/10-ajustes.php
+msgid "Your settings have been saved."
+msgstr "Tus ajustes se han guardado."
 
 #: includes/10-ajustes.php
 msgid "The change has been undone."
@@ -315,6 +339,10 @@ msgstr "Conecta tu web"
 #: includes/10-ajustes.php
 msgid "Connect your site so klevAI can manage SEO and Google tools for you. You will be asked to approve the connection in WordPress."
 msgstr "Conecta tu web para que klevAI cuide el SEO y las herramientas de Google por ti. WordPress te pedirá que apruebes la conexión."
+
+#: includes/10-ajustes.php
+msgid "Once connected, the virtual assistant (chat) and the contact capture of your klevAI plan are switched on automatically. You do not have to copy any code."
+msgstr "Al conectar, el asistente virtual (chat) y la captación de contactos de tu plan de klevAI se encienden solos. No tienes que copiar ningún código."
 
 #: includes/10-ajustes.php
 msgid "Connect with klevAI"
@@ -389,6 +417,94 @@ msgid "Open klevAI connections"
 msgstr "Abrir las conexiones de klevAI"
 
 #: includes/10-ajustes.php
+msgid "Main image first"
+msgstr "Imagen principal primero"
+
+#: includes/10-ajustes.php
+msgid "The first image of each page loads before the rest."
+msgstr "La primera imagen de cada página se carga antes que el resto."
+
+#: includes/10-ajustes.php
+msgid "Lazy images"
+msgstr "Imágenes diferidas"
+
+#: includes/10-ajustes.php
+msgid "The other images load only when the visitor reaches them."
+msgstr "Las demás imágenes se cargan solo cuando el visitante llega a ellas."
+
+#: includes/10-ajustes.php
+msgid "Scripts that do not block the page"
+msgstr "Scripts que no bloquean la página"
+
+#: includes/10-ajustes.php
+msgid "Faster, but some themes or plugins may need a test first."
+msgstr "Más rápido, pero algunos temas o plugins pueden necesitar una prueba antes."
+
+#: includes/10-ajustes.php
+msgid "Remove WordPress emojis"
+msgstr "Quitar los emojis de WordPress"
+
+#: includes/10-ajustes.php
+msgid "Removes a small script and style that most sites do not need."
+msgstr "Quita un pequeño script y estilo que la mayoría de webs no necesita."
+
+#: includes/10-ajustes.php
+msgid "Remove embeds"
+msgstr "Quitar los embeds"
+
+#: includes/10-ajustes.php
+msgid "Other sites will not be able to embed your posts as a card."
+msgstr "Otras webs no podrán incrustar tus entradas como tarjeta."
+
+#: includes/10-ajustes.php
+msgid "Remove jQuery Migrate"
+msgstr "Quitar jQuery Migrate"
+
+#: includes/10-ajustes.php
+msgid "Only turn it on if your theme and plugins are up to date."
+msgstr "Actívalo solo si tu tema y tus plugins están al día."
+
+#: includes/10-ajustes.php
+msgid "Speed and cookies"
+msgstr "Velocidad y cookies"
+
+#: includes/10-ajustes.php
+msgid "Speed"
+msgstr "Velocidad"
+
+#: includes/10-ajustes.php
+msgid "Cookies for Google and Meta tags"
+msgstr "Cookies para las etiquetas de Google y Meta"
+
+#: includes/10-ajustes.php
+msgid "Ask for consent before measuring"
+msgstr "Pedir consentimiento antes de medir"
+
+#: includes/10-ajustes.php
+msgid "No"
+msgstr "No"
+
+#: includes/10-ajustes.php
+msgid "Yes, with the klevAI notice"
+msgstr "Sí, con el aviso de klevAI"
+
+#: includes/10-ajustes.php
+msgid "Yes, with my own cookie plugin"
+msgstr "Sí, con mi propio plugin de cookies"
+
+#: includes/10-ajustes.php
+msgid "The klevAI notice only controls the Google and Meta tags that klevAI adds. If your site sets other cookies, keep using a full cookie plugin."
+msgstr "El aviso de klevAI solo controla las etiquetas de Google y Meta que añade klevAI. Si tu web usa otras cookies, sigue usando un plugin de cookies completo."
+
+#: includes/10-ajustes.php
+msgid "Cookie plugin detected: %s"
+msgstr "Plugin de cookies detectado: %s"
+
+#: includes/10-ajustes.php
+msgid "Save settings"
+msgstr "Guardar ajustes"
+
+#: includes/10-ajustes.php
 msgid "Change log"
 msgstr "Registro de cambios"
 
@@ -461,6 +577,10 @@ msgstr "mejoras en los últimos 30 días"
 #: includes/12-escritorio.php
 msgid "Open Settings"
 msgstr "Abrir ajustes"
+
+#: includes/20-seo.php includes/52-paginas.php
+msgid "The URL does not point to any published page or post."
+msgstr "La dirección no corresponde a ninguna página o entrada publicada."
 
 #: includes/20-seo.php includes/22-terminos.php
 msgid "Unknown SEO plugin."
@@ -561,6 +681,14 @@ msgid "Site structured data removed: \"%s\""
 msgstr "Datos de la web quitados: «%s»"
 
 #: includes/32-woocommerce.php
+msgid "WooCommerce sales are not configured yet."
+msgstr "Las ventas de WooCommerce todavía no están configuradas."
+
+#: includes/32-woocommerce.php
+msgid "Could not send the WooCommerce sale to klevAI."
+msgstr "No se pudo enviar la venta de WooCommerce a klevAI."
+
+#: includes/32-woocommerce.php
 msgid "WooCommerce is not active."
 msgstr "WooCommerce no está activo."
 
@@ -639,6 +767,34 @@ msgstr "Ese píxel de Meta no estaba puesto."
 #: includes/42-conversiones.php
 msgid "Meta pixel tag removed"
 msgstr "Píxel de Meta quitado"
+
+#: includes/43-consentimiento.php
+msgid "That consent mode is not valid."
+msgstr "Ese modo de consentimiento no es válido."
+
+#: includes/43-consentimiento.php
+msgid "Consent mode off"
+msgstr "Consentimiento de cookies desactivado"
+
+#: includes/43-consentimiento.php
+msgid "Consent mode on"
+msgstr "Consentimiento de cookies activado"
+
+#: includes/43-consentimiento.php
+msgid "We use cookies to measure visits and the results of our ads. Do you accept?"
+msgstr "Usamos cookies para medir las visitas y el resultado de nuestros anuncios. ¿Las aceptas?"
+
+#: includes/43-consentimiento.php
+msgid "Accept"
+msgstr "Aceptar"
+
+#: includes/43-consentimiento.php
+msgid "Reject"
+msgstr "Rechazar"
+
+#: includes/43-consentimiento.php
+msgid "Cookie notice"
+msgstr "Aviso de cookies"
 
 #: includes/45-archivos.php
 msgid "Your site has a physical robots.txt file, so it cannot be changed from WordPress."
@@ -763,6 +919,138 @@ msgstr "No se ha podido sacar la página de la papelera."
 #: includes/50-landings.php
 msgid "klevAI landing (full screen)"
 msgstr "Página de klevAI (pantalla completa)"
+
+#: includes/52-paginas.php
+msgid "The URL does not point to a published page or post."
+msgstr "La dirección no corresponde a una página o entrada publicada."
+
+#: includes/52-paginas.php includes/53-entradas.php
+msgid "You are not allowed to edit this content."
+msgstr "No tienes permiso para editar este contenido."
+
+#: includes/52-paginas.php
+msgid "The text to replace cannot be empty."
+msgstr "El texto que se quiere cambiar no puede estar vacío."
+
+#: includes/52-paginas.php
+msgid "The text does not appear or appears more than once."
+msgstr "El texto no aparece o aparece más de una vez."
+
+#: includes/52-paginas.php
+msgid "Could not update the page content."
+msgstr "No se pudo actualizar el contenido de la página."
+
+#: includes/52-paginas.php
+msgid "Text updated on \"%s\"."
+msgstr "Texto actualizado en «%s»."
+
+#: includes/52-paginas.php
+msgid "Could not restore the previous page content."
+msgstr "No se pudo recuperar el contenido anterior de la página."
+
+#: includes/52-paginas.php
+msgid "You are not allowed to create page drafts."
+msgstr "No tienes permiso para crear borradores de páginas."
+
+#: includes/52-paginas.php
+msgid "Could not create the draft page."
+msgstr "No se pudo crear el borrador de la página."
+
+#: includes/52-paginas.php
+msgid "Draft page \"%1$s\" created (ID %2$s). Edit: %3$s"
+msgstr "Borrador de página «%1$s» creado (ID %2$s). Editar: %3$s"
+
+#: includes/52-paginas.php
+msgid "You are not allowed to move this draft to the trash."
+msgstr "No tienes permiso para mandar este borrador a la papelera."
+
+#: includes/52-paginas.php
+msgid "The trash is disabled, so the draft would be deleted permanently."
+msgstr "La papelera está desactivada, así que el borrador se borraría para siempre."
+
+#: includes/52-paginas.php
+msgid "Could not move the draft page to the trash."
+msgstr "No se pudo mandar el borrador de la página a la papelera."
+
+#: includes/53-entradas.php
+msgid "The date is not valid. Use a format like 2026-11-03T09:00:00+01:00."
+msgstr "La fecha no es válida. Usa un formato como 2026-11-03T09:00:00+01:00."
+
+#: includes/53-entradas.php
+msgid "To schedule a post, give a date in the future."
+msgstr "Para programar una entrada, indica una fecha futura."
+
+#: includes/53-entradas.php
+msgid "The image address must use https."
+msgstr "La dirección de la imagen debe usar https."
+
+#: includes/53-entradas.php
+msgid "The image address is not allowed."
+msgstr "La dirección de la imagen no está permitida."
+
+#: includes/53-entradas.php
+msgid "The image could not be downloaded."
+msgstr "No se pudo descargar la imagen."
+
+#: includes/53-entradas.php
+msgid "The downloaded file is not a valid image."
+msgstr "El archivo descargado no es una imagen válida."
+
+#: includes/53-entradas.php
+msgid "The image could not be added to the media library."
+msgstr "No se pudo añadir la imagen a la biblioteca de medios."
+
+#: includes/53-entradas.php
+msgid "The featured image is not a valid image of the media library."
+msgstr "La imagen destacada no es una imagen válida de la biblioteca de medios."
+
+#: includes/53-entradas.php
+msgid "You are not allowed to create posts."
+msgstr "No tienes permiso para crear entradas."
+
+#: includes/53-entradas.php
+msgid "Could not create the post."
+msgstr "No se pudo crear la entrada."
+
+#: includes/53-entradas.php
+msgid "Post \"%1$s\" created (ID %2$d)."
+msgstr "Entrada «%1$s» creada (ID %2$d)."
+
+#: includes/53-entradas.php
+msgid "You are not allowed to move this post to the trash."
+msgstr "No tienes permiso para mandar esta entrada a la papelera."
+
+#: includes/53-entradas.php
+msgid "The trash is disabled, so the post would be deleted permanently."
+msgstr "La papelera está desactivada, así que la entrada se borraría para siempre."
+
+#: includes/53-entradas.php
+msgid "Could not move the post to the trash."
+msgstr "No se pudo mandar la entrada a la papelera."
+
+#: includes/53-entradas.php
+msgid "The post was not found. Give its ID or its address."
+msgstr "No se encontró la entrada. Indica su ID o su dirección."
+
+#: includes/53-entradas.php
+msgid "You are not allowed to publish posts."
+msgstr "No tienes permiso para publicar entradas."
+
+#: includes/53-entradas.php
+msgid "Could not update the post."
+msgstr "No se pudo actualizar la entrada."
+
+#: includes/53-entradas.php
+msgid "Post \"%1$s\" updated (ID %2$d)."
+msgstr "Entrada «%1$s» actualizada (ID %2$d)."
+
+#: includes/53-entradas.php
+msgid "The previous content is no longer available."
+msgstr "El contenido anterior ya no está disponible."
+
+#: includes/53-entradas.php
+msgid "Could not restore the post."
+msgstr "No se pudo recuperar la entrada."
 
 #: includes/55-elementor.php
 msgid "Elementor Pro is not active."
@@ -968,6 +1256,14 @@ msgstr "Descripción puesta en %d imágenes"
 msgid "Nothing to undo."
 msgstr "No hay nada que deshacer."
 
+#: includes/89-velocidad.php
+msgid "At least one speed option is required."
+msgstr "Hace falta al menos un ajuste de velocidad."
+
+#: includes/89-velocidad.php
+msgid "Speed settings updated: %s"
+msgstr "Ajustes de velocidad actualizados: %s"
+
 #: includes/90-chat.php
 msgid "That chat address is not valid."
 msgstr "Esa dirección del chat no es válida."
@@ -983,3 +1279,7 @@ msgstr "El chat no estaba puesto."
 #: includes/90-chat.php
 msgid "Chat removed from the site"
 msgstr "Chat quitado de la web"
+
+#: includes/91-lecturas.php
+msgid "Unused means klevAI did not find the image in content, custom fields, menus, widgets or theme settings. It is a detection, not a guarantee: check before deleting anything."
+msgstr "«Sin uso» significa que klevAI no ha encontrado la imagen en contenidos, campos personalizados, menús, widgets ni ajustes del tema. Es una detección, no una garantía: comprueba antes de borrar nada."

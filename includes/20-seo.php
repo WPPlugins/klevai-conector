@@ -46,7 +46,9 @@ function klevai_seo_registrar_accion() {
 		'campos' => array(
 			'post_id' => array(
 				'tipo'       => 'entero',
-				'obligatorio' => true,
+			),
+			'url' => array(
+				'tipo' => 'url',
 			),
 			'titulo' => array(
 				'tipo' => 'texto',
@@ -82,7 +84,16 @@ function klevai_seo_registrar_accion() {
  * @return array|WP_Error
  */
 function klevai_seo_aplicar( $datos ) {
-	$post = klevai_post_valido( isset( $datos['post_id'] ) ? (int) $datos['post_id'] : 0 );
+	$post_id = isset( $datos['post_id'] ) ? (int) $datos['post_id'] : 0;
+	if ( ! $post_id && ! empty( $datos['url'] ) ) {
+		$post_id = url_to_postid( $datos['url'] );
+	}
+
+	if ( ! $post_id ) {
+		return new WP_Error( 'klevai_seo', __( 'The URL does not point to any published page or post.', 'klevai-conector' ), array( 'status' => 404 ) );
+	}
+
+	$post = klevai_post_valido( $post_id );
 	if ( is_wp_error( $post ) ) {
 		return $post;
 	}
@@ -259,9 +270,14 @@ function klevai_seo_aplicar_sin_plugin( $post_id, $datos ) {
  */
 function klevai_seo_deshacer( $antes, $datos ) {
 	$post_id = isset( $datos['post_id'] ) ? (int) $datos['post_id'] : 0;
+	if ( ! $post_id && isset( $antes['post_id'] ) ) {
+		$post_id = (int) $antes['post_id'];
+	}
 	if ( ! $post_id ) {
 		return new WP_Error( 'klevai_seo', __( 'Missing post ID.', 'klevai-conector' ) );
 	}
+
+	unset( $antes['post_id'] );
 
 	if ( array_key_exists( 'og_image_type', $antes ) || array_key_exists( 'robots_noindex', $antes ) || array_key_exists( 'keyphrases', $antes ) ) {
 		if ( ! class_exists( 'AIOSEO\Plugin\Common\Models\Post' ) ) {
@@ -306,6 +322,10 @@ function klevai_seo_respuesta_post( $post_id, $foto, $datos ) {
 	}
 	if ( ! $partes ) {
 		$partes[] = 'SEO';
+	}
+
+	if ( is_array( $foto ) ) {
+		$foto['post_id'] = $post_id;
 	}
 
 	return array(

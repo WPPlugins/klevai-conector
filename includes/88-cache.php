@@ -44,7 +44,28 @@ function klevai_cache_detectados() {
     if ( false !== has_action( 'wphb_clear_page_cache' ) ) {
         $detectados[] = 'hummingbird';
     }
+    if ( class_exists( 'autoptimizeCache' ) ) {
+        $detectados[] = 'autoptimize';
+    }
     return $detectados;
+}
+
+/**
+ * Apunta el fallo de un plugin de caché sin romper el cambio de klevAI.
+ *
+ * @param string     $plugin Nombre del plugin de caché.
+ * @param \Throwable $e      Error producido.
+ */
+function klevai_cache_apuntar_error( $plugin, $e ) {
+    update_option(
+        'klevai_ultimo_error',
+        array(
+            'donde'   => 'cache_' . sanitize_key( (string) $plugin ),
+            'mensaje' => $e->getMessage(),
+            'fecha'   => gmdate( 'c' ),
+        ),
+        false
+    );
 }
 
 /**
@@ -81,6 +102,7 @@ function klevai_cache_vaciar( $nombre, $datos ) {
         }
     } catch ( \Throwable $e ) {
         $fallos[] = 'wp-rocket';
+        klevai_cache_apuntar_error( 'wp-rocket', $e );
     }
 
     // LiteSpeed Cache.
@@ -94,6 +116,7 @@ function klevai_cache_vaciar( $nombre, $datos ) {
         }
     } catch ( \Throwable $e ) {
         $fallos[] = 'litespeed-cache';
+        klevai_cache_apuntar_error( 'litespeed-cache', $e );
     }
 
     // W3 Total Cache.
@@ -107,6 +130,7 @@ function klevai_cache_vaciar( $nombre, $datos ) {
         }
     } catch ( \Throwable $e ) {
         $fallos[] = 'w3-total-cache';
+        klevai_cache_apuntar_error( 'w3-total-cache', $e );
     }
 
     // WP Super Cache.
@@ -120,6 +144,7 @@ function klevai_cache_vaciar( $nombre, $datos ) {
         }
     } catch ( \Throwable $e ) {
         $fallos[] = 'wp-super-cache';
+        klevai_cache_apuntar_error( 'wp-super-cache', $e );
     }
 
     // WP Fastest Cache.
@@ -133,6 +158,7 @@ function klevai_cache_vaciar( $nombre, $datos ) {
         }
     } catch ( \Throwable $e ) {
         $fallos[] = 'wp-fastest-cache';
+        klevai_cache_apuntar_error( 'wp-fastest-cache', $e );
     }
 
     // SiteGround Optimizer.
@@ -147,6 +173,7 @@ function klevai_cache_vaciar( $nombre, $datos ) {
         }
     } catch ( \Throwable $e ) {
         $fallos[] = 'siteground-optimizer';
+        klevai_cache_apuntar_error( 'siteground-optimizer', $e );
     }
 
     // Cloudflare (plugin oficial).
@@ -160,6 +187,7 @@ function klevai_cache_vaciar( $nombre, $datos ) {
         }
     } catch ( \Throwable $e ) {
         $fallos[] = 'cloudflare';
+        klevai_cache_apuntar_error( 'cloudflare', $e );
     }
 
     // Breeze.
@@ -170,6 +198,7 @@ function klevai_cache_vaciar( $nombre, $datos ) {
         }
     } catch ( \Throwable $e ) {
         $fallos[] = 'breeze';
+        klevai_cache_apuntar_error( 'breeze', $e );
     }
 
     // Hummingbird.
@@ -184,6 +213,31 @@ function klevai_cache_vaciar( $nombre, $datos ) {
         }
     } catch ( \Throwable $e ) {
         $fallos[] = 'hummingbird';
+        klevai_cache_apuntar_error( 'hummingbird', $e );
+    }
+
+    // Autoptimize: su caché de CSS y JavaScript es de todo el sitio.
+    try {
+        if ( class_exists( 'autoptimizeCache' ) && method_exists( 'autoptimizeCache', 'clearall' ) ) {
+            autoptimizeCache::clearall();
+            $vaciadas[] = 'autoptimize';
+        }
+    } catch ( \Throwable $e ) {
+        $fallos[] = 'autoptimize';
+        klevai_cache_apuntar_error( 'autoptimize', $e );
+    }
+
+    // Caché general de WordPress: solo al vaciar todo el sitio.
+    if ( $todo ) {
+        try {
+            if ( function_exists( 'wp_cache_flush' ) ) {
+                wp_cache_flush();
+                $vaciadas[] = 'wordpress';
+            }
+        } catch ( \Throwable $e ) {
+            $fallos[] = 'wordpress';
+            klevai_cache_apuntar_error( 'wordpress', $e );
+        }
     }
 
     // Caché de objetos de WordPress: solo la entrada tocada.
@@ -192,6 +246,7 @@ function klevai_cache_vaciar( $nombre, $datos ) {
             clean_post_cache( $post_id );
         } catch ( \Throwable $e ) {
             $fallos[] = 'wordpress';
+            klevai_cache_apuntar_error( 'wordpress', $e );
         }
     }
 

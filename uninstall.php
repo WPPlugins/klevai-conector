@@ -27,6 +27,13 @@ $klevai_opciones = array(
     'klevai_404_activo',
     'klevai_sugerencias',
     'klevai_cache_ultima',
+    'klevai_consent',
+    'klevai_vel_lcp',
+    'klevai_vel_lazy',
+    'klevai_vel_defer',
+    'klevai_vel_emojis',
+    'klevai_vel_embeds',
+    'klevai_vel_jqmigrate',
 );
 
 foreach ( $klevai_opciones as $klevai_opcion ) {
@@ -44,6 +51,7 @@ $klevai_metas = array(
     '_klevai_schemas',
     '_klevai_landing_ruta',
     '_klevai_landing_slug',
+    '_klevai_contenido_previo',
 );
 
 foreach ( $klevai_metas as $klevai_meta ) {

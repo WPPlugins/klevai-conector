@@ -4,7 +4,7 @@ Tags: seo, local seo, woocommerce, schema, google ads
 Requires at least: 6.2
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.4.0
+Stable tag: 1.7.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -48,10 +48,15 @@ Only the actions listed in Settings → klevAI:
   Polylang and WPML), and IndexNow notifications when you publish (only if you turn it on).
 * Elementor Pro header and footer display conditions, so each page shows them in its own
   language.
-* The klevAI chat on your site, without copying any code.
+* The klevAI chat on your site, without copying any code. It switches on by itself when you connect your site, if your klevAI plan includes it.
+* Blog posts: klevAI writes and publishes them for you (title, text, featured image, category, tags, scheduled date and SEO fields), and can update them later. Every post can be undone.
+* Speed switches: image priority, lazy images, scripts that do not block the page, and the removal of emojis, embeds and jQuery Migrate (all optional).
+* Cookie consent for Google and Meta tags (Google Consent Mode v2): off by default; you can use a simple built-in notice or your own cookie plugin.
 * robots.txt rules and an llms.txt file for AI search engines.
 * A read-only SEO health report: versions, SEO plugin, sitemap, pages without title or
   description, images without alternative text and broken internal links.
+* Read-only lists for klevAI: unused images and images without alternative text, your menus and
+  site settings, duplicate titles and descriptions, and chains of redirects.
 
 After each change, the plugin clears the cache of WP Rocket, LiteSpeed Cache, W3 Total Cache,
 WP Super Cache, WP Fastest Cache, SiteGround Optimizer and others, so you see it straight away.
@@ -148,6 +153,17 @@ when a form is sent or a phone or WhatsApp link is clicked. Google terms:
 https://policies.google.com/terms · Google privacy: https://policies.google.com/privacy ·
 Meta terms: https://www.facebook.com/legal/terms · Meta privacy: https://www.facebook.com/privacy/policy
 
+= Cookie consent notice =
+
+If you choose the built-in notice, a small banner asks your visitors whether they accept
+measurement and advertising cookies. The answer is saved in the visitor's browser (localStorage) and
+passed to Google and Meta tags. Nothing is sent to klevAI.
+
+= Featured images of blog posts =
+
+When klevAI publishes a post with an image address, the plugin downloads that image (https only)
+and adds it to your media library.
+
 = klevAI chat =
 
 If you turn on the chat from klevAI, the plugin loads the chat script from
@@ -170,6 +186,21 @@ Privacy policy: https://landing.klevai.es/?p=privacidad
 3. The klevAI box in your WordPress Dashboard.
 
 == Changelog ==
+
+= 1.7.0 =
+* The klevAI chat and the form contacts switch on by themselves when you connect your site, if your plan includes them. If it does not include the chat, Settings → klevAI tells you how to add it.
+* After you activate the plugin you land on Settings → klevAI to connect.
+* Blog posts: klevAI can create and update posts with their featured image, category, tags, scheduled date and SEO fields (Yoast SEO, Rank Math, All in One SEO or none), with undo.
+* Speed switches: turn on scripts without blocking and remove emojis, embeds and jQuery Migrate.
+* Cookie consent for Google and Meta tags (Google Consent Mode v2), off by default.
+* New read-only lists: unused images, images without alternative text, menus and site settings, duplicate titles and descriptions, chains of redirects.
+
+= 1.6.0 =
+* klevAI can now read the list of your published posts (address, title, dates and word count), page by page and read-only, to plan which ones to improve.
+
+= 1.5.0 =
+* Faster pages: the main image of each page loads first, and the other images load only when the visitor reaches them.
+* Option to load scripts without blocking the page (off by default).
 
 = 1.4.0 =
 * The plugin is now in Spanish.
@@ -215,6 +246,15 @@ Privacy policy: https://landing.klevai.es/?p=privacidad
 * First version: connection with klevAI, routes and form.
 
 == Upgrade Notice ==
+
+= 1.7.0 =
+Blog posts, speed switches, cookie consent for Google tags, new read-only lists and automatic chat set-up.
+
+= 1.6.0 =
+Read-only list of your posts for klevAI.
+
+= 1.5.0 =
+Faster pages: main image first and lazy loading for the other images.
 
 = 1.4.0 =
 Spanish, WooCommerce, categories, internal links, form contacts, Google Ads and Meta tags, 404 list and cache clearing.

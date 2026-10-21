@@ -122,6 +122,22 @@ function klevai_chat_deshacer( $antes, $datos ) {
  * Registra las acciones de esta funcionalidad.
  */
 add_action( 'klevai_acciones', 'klevai_chat_registrar_acciones' );
+
+/**
+ * Añade al estado del conector si el chat de klevAI está puesto en la web (lo lee el panel).
+ *
+ * @param array $estado Estado del conector.
+ * @return array
+ */
+function klevai_chat_estado_conector( $estado ) {
+	$chat            = klevai_chat_estado();
+	$estado['chat'] = array(
+		'activo' => ! empty( $chat['activo'] ) && klevai_chat_src_valido( isset( $chat['src'] ) ? (string) $chat['src'] : '' ),
+	);
+
+	return $estado;
+}
+add_filter( 'klevai_estado', 'klevai_chat_estado_conector' );
 function klevai_chat_registrar_acciones() {
 	klevai_registrar_accion(
 		'chat.activar',

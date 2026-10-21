@@ -517,15 +517,31 @@ function klevai_aplicar_accion( $nombre, $datos ) {
     $objeto  = isset( $resultado['objeto'] ) ? sanitize_text_field( wp_unslash( (string) $resultado['objeto'] ) ) : 'sitio';
     $antes   = isset( $resultado['antes'] ) && is_array( $resultado['antes'] ) ? $resultado['antes'] : array();
 
-    $registro_id = klevai_registro_guardar( $nombre, $objeto, $resumen, $validados, $antes );
+    // The text of a post can be long and the log keeps 200 entries in one option: only its size is kept.
+    $para_registro = $validados;
+    if ( 0 === strpos( $nombre, 'entrada.' ) && isset( $para_registro['html'] ) ) {
+        $para_registro['html'] = strlen( (string) $para_registro['html'] ) . ' bytes';
+    }
+
+    $registro_id = klevai_registro_guardar( $nombre, $objeto, $resumen, $para_registro, $antes );
 
     do_action( 'klevai_accion_aplicada', $nombre, $validados );
 
-    return array(
+    $respuesta = array(
         'ok'          => true,
         'registro_id' => $registro_id,
         'resumen'     => $resumen,
     );
+
+    // Las acciones que crean algo (una entrada, por ejemplo) devuelven su id y su enlace para que el panel pueda seguir trabajando con él.
+    if ( isset( $resultado['id'] ) ) {
+        $respuesta['id'] = absint( $resultado['id'] );
+    }
+    if ( isset( $resultado['enlace'] ) && is_string( $resultado['enlace'] ) ) {
+        $respuesta['enlace'] = esc_url_raw( $resultado['enlace'] );
+    }
+
+    return $respuesta;
 }
 
 /**
@@ -617,7 +633,7 @@ function klevai_post_valido( $post_id ) {
         return new WP_Error( 'klevai_post', __( 'Invalid post type.', 'klevai-conector' ), array( 'status' => 404 ) );
     }
 
-    if ( ! in_array( $post->post_status, array( 'publish', 'draft' ), true ) ) {
+    if ( ! in_array( $post->post_status, array( 'publish', 'draft', 'future', 'pending' ), true ) ) {
         return new WP_Error( 'klevai_post', __( 'Post is not editable.', 'klevai-conector' ), array( 'status' => 404 ) );
     }
 

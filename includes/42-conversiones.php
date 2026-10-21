@@ -325,11 +325,16 @@ function klevai_conversiones_encolar() {
 	$meta_valido = ( '' !== $meta_id && preg_match( '/^\d{10,20}$/', $meta_id ) );
 
 	if ( $meta_valido ) {
+		$consentimiento_meta = '';
+		// Only with the klevAI notice: with the client's own cookie plugin, that plugin decides when the pixel may load.
+		if ( function_exists( 'klevai_consent_modo' ) && 'propio' === klevai_consent_modo() ) {
+			$consentimiento_meta = "fbq('consent', window.klevaiConsentOtorgado ? 'grant' : 'revoke');\n";
+		}
 		wp_register_script( 'klevai-meta', false, array(), KLEVAI_VERSION, false );
 		wp_enqueue_script( 'klevai-meta' );
 		wp_add_inline_script(
 			'klevai-meta',
-			"!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');\nfbq('init', '" . esc_js( $meta_id ) . "');\nfbq('track', 'PageView');",
+			"!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');\n" . $consentimiento_meta . "fbq('init', '" . esc_js( $meta_id ) . "');\nfbq('track', 'PageView');",
 			'after'
 		);
 	}
@@ -427,6 +432,11 @@ function klevai_conversiones_javascript_eventos( $ads_id, $etiqueta_contacto, $e
 add_action( 'wp_footer', 'klevai_conversiones_meta_noscript', 20 );
 function klevai_conversiones_meta_noscript() {
 	if ( is_admin() || is_preview() ) {
+		return;
+	}
+
+	// With consent mode on, nothing is sent without JavaScript (there is no way to ask first).
+	if ( function_exists( 'klevai_consent_activo' ) && klevai_consent_activo() ) {
 		return;
 	}
 
