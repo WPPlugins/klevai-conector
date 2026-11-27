@@ -175,6 +175,11 @@ function klevai_enlaces_aplicar( $campos ) {
         return new WP_Error( 'post_invalido', __( 'The post is not valid.', 'klevai-conector' ), array( 'status' => 400 ) );
     }
 
+    $elementor = klevai_rechazar_si_elementor( $post_id );
+    if ( $elementor ) {
+        return $elementor;
+    }
+
     $enlaces = isset( $campos['enlaces'] ) && is_array( $campos['enlaces'] ) ? $campos['enlaces'] : array();
 
     if ( count( $enlaces ) < 1 || count( $enlaces ) > 10 ) {

@@ -23,6 +23,7 @@ return array( 'domain' => 'klevai-conector', 'plural-forms' => 'nplurals=2; plur
 	'Post not found.' => 'No se encuentra la entrada.',
 	'Invalid post type.' => 'Ese tipo de contenido no se puede cambiar.',
 	'Post is not editable.' => 'Esa entrada no se puede cambiar.',
+	'The page is built with Elementor: klevAI cannot change its text.' => 'La página está hecha con Elementor: klevAI no puede cambiar su texto',
 	'A valid account is required.' => 'Hace falta una cuenta válida.',
 	'Settings' => 'Ajustes',
 	'SEO pages improved' => 'Páginas mejoradas para Google',

@@ -641,6 +641,21 @@ function klevai_post_valido( $post_id ) {
 }
 
 /**
+ * Rechaza las páginas hechas con Elementor: su texto vive en _elementor_data y
+ * cambiar post_content no se vería. Devuelve null si el contenido se puede tocar.
+ *
+ * @param int $post_id Id del contenido.
+ * @return WP_Error|null Error de código estable «elementor», o null.
+ */
+function klevai_rechazar_si_elementor( $post_id ) {
+    if ( 'builder' === get_post_meta( absint( $post_id ), '_elementor_edit_mode', true ) ) {
+        return new WP_Error( 'elementor', __( 'The page is built with Elementor: klevAI cannot change its text.', 'klevai-conector' ), array( 'status' => 400 ) );
+    }
+
+    return null;
+}
+
+/**
  * Devuelve una foto de metas de post y la restaura.
  */
 function klevai_meta_foto( $post_id, $claves ) {

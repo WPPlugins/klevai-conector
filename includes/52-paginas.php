@@ -72,6 +72,11 @@ function klevai_pagina_texto_aplicar( $datos ) {
 		return new WP_Error( 'klevai_pagina', __( 'You are not allowed to edit this content.', 'klevai-conector' ), array( 'status' => 403 ) );
 	}
 
+	$elementor = klevai_rechazar_si_elementor( $post_id );
+	if ( $elementor ) {
+		return $elementor;
+	}
+
 	$contenido_actual = $post->post_content;
 	if ( '' === $buscar ) {
 		return new WP_Error( 'klevai_pagina', __( 'The text to replace cannot be empty.', 'klevai-conector' ), array( 'status' => 400 ) );

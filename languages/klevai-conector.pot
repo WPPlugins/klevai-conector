@@ -97,6 +97,10 @@ msgid "Post is not editable."
 msgstr ""
 
 #: includes/00-nucleo.php
+msgid "The page is built with Elementor: klevAI cannot change its text."
+msgstr ""
+
+#: includes/00-nucleo.php
 msgid "A valid account is required."
 msgstr ""
 

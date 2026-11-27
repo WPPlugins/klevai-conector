@@ -4,7 +4,7 @@ Tags: seo, local seo, woocommerce, schema, google ads
 Requires at least: 6.2
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.7.0
+Stable tag: 1.8.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -176,8 +176,8 @@ Only if you turn it on from klevAI, the plugin tells search engines that support
 (Bing, Yandex and others) about pages you publish or update, by sending their addresses to
 `https://api.indexnow.org/indexnow`. IndexNow terms: https://www.indexnow.org/terms
 
-Terms of use: https://landing.klevai.es/?p=condiciones
-Privacy policy: https://landing.klevai.es/?p=privacidad
+Terms of use: https://klevai.es/condiciones
+Privacy policy: https://klevai.es/privacidad
 
 == Screenshots ==
 
@@ -186,6 +186,9 @@ Privacy policy: https://landing.klevai.es/?p=privacidad
 3. The klevAI box in your WordPress Dashboard.
 
 == Changelog ==
+
+= 1.8.0 =
+* Internal links and text changes now refuse pages built with Elementor (their text would not change on screen) and say so with a clear message.
 
 = 1.7.0 =
 * The klevAI chat and the form contacts switch on by themselves when you connect your site, if your plan includes them. If it does not include the chat, Settings → klevAI tells you how to add it.
@@ -246,6 +249,9 @@ Privacy policy: https://landing.klevai.es/?p=privacidad
 * First version: connection with klevAI, routes and form.
 
 == Upgrade Notice ==
+
+= 1.8.0 =
+Pages built with Elementor are no longer edited by internal links or text changes, because the change would not show.
 
 = 1.7.0 =
 Blog posts, speed switches, cookie consent for Google tags, new read-only lists and automatic chat set-up.
