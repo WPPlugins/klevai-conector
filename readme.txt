@@ -4,7 +4,7 @@ Tags: seo, local seo, woocommerce, schema, google ads
 Requires at least: 6.2
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.8.0
+Stable tag: 1.9.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -187,6 +187,18 @@ Privacy policy: https://klevai.es/privacidad
 
 == Changelog ==
 
+= 1.9.0 =
+* Preview: every change can be checked first (before and after, with warnings) without writing anything. Older actions get a simulated preview that never writes.
+* Batches: many changes in one go, in steps that never time out, resumable, and undone in one click. The change log now lives in its own table, without the 200 entries limit.
+* Safe undo: klevAI only puts back what it changed, and refuses if somebody edited it afterwards. Nothing is deleted for good: pages, posts and images go to the trash.
+* SEO: titles and descriptions for any public content and taxonomy, also with SEOPress; global SEO settings (home, separator, organization, noindex of archives) in Yoast, Rank Math, AIOSEO and SEOPress; length warnings.
+* Elementor: change texts, internal links and link destinations in Elementor pages and templates, refreshing only the CSS of that page.
+* Blog posts: chosen author, YouTube and Vimeo videos, blocks for the block editor, images from other sites copied to the media library.
+* Pages: several text changes per call, any public post type and drafts; new pages and PPC landings from a model page (noindex and out of the sitemap for PPC, A/B variants).
+* Redirects: 410 (gone), option to drop parameters, chains found across klevAI, Yoast Premium and Redirection, and klevAI's chains fixed in one go.
+* WooCommerce: product and category texts, title and slug (with a 301 when the address changes), a block only for visitors from ads, and GTIN, MPN, brand and condition for Merchant Center.
+* Also: cache emptied per page or site (and Cloudflare), image upload, menus, ACF text fields, author biographies, CSS/JS/HTML snippets (never PHP), comments, a closed list of plugins to turn on or off, a related posts block, and read-only totals of orders and form entries without personal data.
+
 = 1.8.0 =
 * Internal links and text changes now refuse pages built with Elementor (their text would not change on screen) and say so with a clear message.
 
@@ -249,6 +261,9 @@ Privacy policy: https://klevai.es/privacidad
 * First version: connection with klevAI, routes and form.
 
 == Upgrade Notice ==
+
+= 1.9.0 =
+Preview before every change, batches with one-click undo, safe undo, and many new actions for SEO, Elementor, WooCommerce and PPC landings.
 
 = 1.8.0 =
 Pages built with Elementor are no longer edited by internal links or text changes, because the change would not show.

@@ -22,7 +22,8 @@ function klevai_entradas_campos() {
 			'max'  => 200,
 		),
 		'html'            => array(
-			'tipo' => 'html',
+			'tipo'   => 'html',
+			'videos' => true,
 		),
 		'extracto'        => array(
 			'tipo' => 'texto_largo',
@@ -74,7 +75,38 @@ function klevai_entradas_campos() {
 			'tipo' => 'texto',
 			'max'  => 100,
 		),
+		'autor_id'        => array(
+			'tipo' => 'entero',
+		),
+		// Images inside the text that live on other sites are copied to the media library (53c-entradas-extra.php).
+		'imagenes_mediateca' => array(
+			'tipo' => 'booleano',
+		),
 	);
+}
+
+/**
+ * Author chosen for the post (a WordPress user who can write posts). 0 = the connected user, as before.
+ *
+ * @param array $datos Validated action data.
+ * @return int|WP_Error
+ */
+function klevai_entradas_autor( $datos ) {
+	$autor = isset( $datos['autor_id'] ) ? absint( $datos['autor_id'] ) : 0;
+	if ( ! $autor ) {
+		return 0;
+	}
+
+	$usuario = get_userdata( $autor );
+	if ( ! $usuario || ! user_can( $usuario, 'edit_posts' ) ) {
+		return new WP_Error( 'klevai_entrada', __( 'The chosen author does not exist or cannot write posts.', 'klevai-conector' ), array( 'status' => 400 ) );
+	}
+
+	if ( get_current_user_id() !== $autor && ! current_user_can( 'edit_others_posts' ) ) {
+		return new WP_Error( 'klevai_entrada', __( 'You are not allowed to publish posts in the name of another user.', 'klevai-conector' ), array( 'status' => 403 ) );
+	}
+
+	return $autor;
 }
 
 /**
@@ -87,8 +119,9 @@ function klevai_entradas_registrar() {
 
 	klevai_registrar_accion( 'entrada.crear', array(
 		'campos'   => $crear,
-		'aplicar'  => 'klevai_entrada_crear_aplicar',
-		'deshacer' => 'klevai_entrada_crear_deshacer',
+		'aplicar'       => 'klevai_entrada_crear_aplicar',
+		'deshacer'      => 'klevai_entrada_crear_deshacer',
+		'previsualizar' => 'klevai_entrada_crear_previsualizar',
 	) );
 
 	$actualizar = array_merge(
@@ -105,8 +138,9 @@ function klevai_entradas_registrar() {
 
 	klevai_registrar_accion( 'entrada.actualizar', array(
 		'campos'   => $actualizar,
-		'aplicar'  => 'klevai_entrada_actualizar_aplicar',
-		'deshacer' => 'klevai_entrada_actualizar_deshacer',
+		'aplicar'       => 'klevai_entrada_actualizar_aplicar',
+		'deshacer'      => 'klevai_entrada_actualizar_deshacer',
+		'previsualizar' => 'klevai_entrada_actualizar_previsualizar',
 	) );
 }
 add_action( 'klevai_acciones', 'klevai_entradas_registrar' );
@@ -124,13 +158,21 @@ function klevai_entradas_argumentos( $datos ) {
 		$args['post_title'] = $datos['titulo'];
 	}
 	if ( isset( $datos['html'] ) ) {
-		$args['post_content'] = wp_kses( $datos['html'], klevai_html_permitido() );
+		$args['post_content'] = klevai_html_videos( wp_kses( $datos['html'], klevai_html_permitido_videos() ) );
 	}
 	if ( isset( $datos['extracto'] ) ) {
 		$args['post_excerpt'] = $datos['extracto'];
 	}
 	if ( isset( $datos['slug'] ) && '' !== $datos['slug'] ) {
 		$args['post_name'] = sanitize_title( $datos['slug'] );
+	}
+
+	$autor = klevai_entradas_autor( $datos );
+	if ( is_wp_error( $autor ) ) {
+		return $autor;
+	}
+	if ( $autor ) {
+		$args['post_author'] = $autor;
 	}
 
 	$estado = isset( $datos['estado'] ) ? $datos['estado'] : '';
@@ -365,6 +407,11 @@ function klevai_entrada_crear_aplicar( $datos ) {
 	$args['post_type']   = 'post';
 	$args['post_status'] = $estado;
 
+	// With the block editor the new post goes in blocks, not in one "Classic" block (53b-entradas-bloques.php).
+	if ( isset( $args['post_content'] ) && klevai_bloques_usa_editor() ) {
+		$args['post_content'] = klevai_html_a_bloques( $args['post_content'] );
+	}
+
 	$post_id = wp_insert_post( wp_slash( $args ), true );
 	if ( is_wp_error( $post_id ) || ! $post_id ) {
 		return new WP_Error( 'klevai_entrada', __( 'Could not create the post.', 'klevai-conector' ), array( 'status' => 500 ) );
@@ -375,14 +422,16 @@ function klevai_entrada_crear_aplicar( $datos ) {
 	$extras  = klevai_entradas_aplicar_extras( $post_id, $datos, $parcial );
 
 	if ( is_wp_error( $extras ) ) {
-		// Nothing half-finished is left behind: the post we just made is removed.
-		wp_delete_post( $post_id, true );
+		// Nothing half-finished is left published: the post we just made goes to the trash (never deleted for good).
+		wp_trash_post( $post_id );
 		return $extras;
 	}
 
-	$enlace = (string) get_permalink( $post_id );
+	$imagenes = ! empty( $datos['imagenes_mediateca'] ) ? klevai_entradas_subir_imagenes_cuerpo( $post_id ) : array();
+	$enlace   = (string) get_permalink( $post_id );
 
 	return array(
+		'extra'   => $imagenes,
 		'objeto'  => 'post:' . $post_id,
 		'resumen' => sprintf(
 			/* translators: 1: post title, 2: post ID. */
@@ -494,7 +543,7 @@ function klevai_entrada_actualizar_aplicar( $datos ) {
 		'post_id' => $post_id,
 	);
 
-	if ( array_intersect_key( $args, array_flip( array( 'post_title', 'post_content', 'post_excerpt', 'post_name', 'post_status', 'post_date' ) ) ) ) {
+	if ( array_intersect_key( $args, array_flip( array( 'post_title', 'post_content', 'post_excerpt', 'post_name', 'post_status', 'post_date', 'post_author' ) ) ) ) {
 		$antes['campos'] = array(
 			'post_title'    => $post->post_title,
 			'post_excerpt'  => $post->post_excerpt,
@@ -502,6 +551,7 @@ function klevai_entrada_actualizar_aplicar( $datos ) {
 			'post_status'   => $post->post_status,
 			'post_date'     => $post->post_date,
 			'post_date_gmt' => $post->post_date_gmt,
+			'post_author'   => (int) $post->post_author,
 		);
 
 		if ( isset( $args['post_content'] ) ) {
@@ -523,7 +573,10 @@ function klevai_entrada_actualizar_aplicar( $datos ) {
 		return $fallo;
 	}
 
+	$imagenes = ! empty( $datos['imagenes_mediateca'] ) ? klevai_entradas_subir_imagenes_cuerpo( $post_id ) : array();
+
 	return array(
+		'extra'   => $imagenes,
 		'objeto'  => 'post:' . $post_id,
 		'resumen' => sprintf(
 			/* translators: 1: post title, 2: post ID. */

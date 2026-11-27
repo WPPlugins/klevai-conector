@@ -45,6 +45,14 @@ msgid "Invalid list value."
 msgstr "Ese valor no está en la lista."
 
 #: includes/00-nucleo.php
+msgid "The code is too long or contains PHP."
+msgstr "El código es demasiado largo o lleva PHP."
+
+#: includes/00-nucleo.php
+msgid "The field %1$s must be a list of at most %2$d values."
+msgstr "El campo %1$s tiene que ser una lista de %2$d valores como mucho."
+
+#: includes/00-nucleo.php
 msgid "HTML is invalid or too large."
 msgstr "El HTML no es válido o es demasiado grande."
 
@@ -52,7 +60,7 @@ msgstr "El HTML no es válido o es demasiado grande."
 msgid "Unknown field type."
 msgstr "Tipo de dato desconocido."
 
-#: includes/00-nucleo.php
+#: includes/00-nucleo.php includes/02b-lotes.php
 msgid "Unknown action."
 msgstr "Acción desconocida."
 
@@ -61,8 +69,16 @@ msgid "Action is not available."
 msgstr "Esa acción no está disponible."
 
 #: includes/00-nucleo.php
+msgid "Nothing to change."
+msgstr "No hay nada que cambiar."
+
+#: includes/00-nucleo.php
 msgid "Invalid action result."
 msgstr "La acción ha devuelto un resultado no válido."
+
+#: includes/00-nucleo.php
+msgid "The change was made but could not be saved in the log, so it cannot be undone from klevAI."
+msgstr "El cambio se ha hecho, pero no se ha podido apuntar en el registro: no se puede deshacer desde klevAI."
 
 #: includes/00-nucleo.php
 msgid "Log entry not found."
@@ -84,7 +100,7 @@ msgstr "No se ha podido deshacer el cambio."
 msgid "Undone: "
 msgstr "Deshecho: "
 
-#: includes/00-nucleo.php
+#: includes/00-nucleo.php includes/21b-seo-mapa.php includes/24b-enlaces-destino.php
 msgid "Post not found."
 msgstr "No se encuentra la entrada."
 
@@ -92,7 +108,7 @@ msgstr "No se encuentra la entrada."
 msgid "Invalid post type."
 msgstr "Ese tipo de contenido no se puede cambiar."
 
-#: includes/00-nucleo.php
+#: includes/00-nucleo.php includes/21b-seo-mapa.php
 msgid "Post is not editable."
 msgstr "Esa entrada no se puede cambiar."
 
@@ -101,8 +117,40 @@ msgid "The page is built with Elementor: klevAI cannot change its text."
 msgstr "La página está hecha con Elementor: klevAI no puede cambiar su texto"
 
 #: includes/00-nucleo.php
+msgid "Say which change to undo (id) or which batch (tanda)."
+msgstr "Di qué cambio deshacer (id) o qué lote (tanda)."
+
+#: includes/00-nucleo.php
 msgid "A valid account is required."
 msgstr "Hace falta una cuenta válida."
+
+#: includes/02-lotes.php
+msgid "The action %s has no preview yet. Nothing has been changed."
+msgstr "La acción %s aún no tiene vista previa. No se ha cambiado nada."
+
+#: includes/02-lotes.php
+msgid "No changes found for this batch."
+msgstr "No hay cambios de este lote."
+
+#: includes/02-lotes.php
+msgid "Not undone: someone changed %s after klevAI. Nothing has been touched."
+msgstr "No se ha deshecho: alguien cambió %s después de klevAI. No se ha tocado nada."
+
+#: includes/02b-lotes.php
+msgid "The batch is empty: send a list of elements."
+msgstr "El lote está vacío: manda una lista de elementos."
+
+#: includes/02b-lotes.php
+msgid "A batch can have at most %d elements. Split it in several batches."
+msgstr "Un lote puede tener %d elementos como mucho. Pártelo en varios."
+
+#: includes/02c-previa-general.php
+msgid "Simulated preview: the action ran without writing anything."
+msgstr "Vista previa simulada: la acción se ha ejecutado sin escribir nada."
+
+#: includes/02c-previa-general.php
+msgid "The preview stopped before a change it cannot simulate (%s): what comes after is not shown."
+msgstr "La vista previa se ha parado antes de un cambio que no puede simular (%s): lo que viene después no se enseña."
 
 #: includes/10-ajustes.php
 msgid "Settings"
@@ -295,6 +343,14 @@ msgstr "Entrada del blog creada"
 #: includes/10-ajustes.php
 msgid "Blog post updated"
 msgstr "Entrada del blog actualizada"
+
+#: includes/10-ajustes.php
+msgid "Product texts"
+msgstr "Textos de producto"
+
+#: includes/10-ajustes.php
+msgid "Category texts"
+msgstr "Textos de categoría"
 
 #: includes/10-ajustes.php
 msgid "Speed settings"
@@ -582,29 +638,57 @@ msgstr "mejoras en los últimos 30 días"
 msgid "Open Settings"
 msgstr "Abrir ajustes"
 
-#: includes/20-seo.php includes/52-paginas.php
-msgid "The URL does not point to any published page or post."
-msgstr "La dirección no corresponde a ninguna página o entrada publicada."
-
-#: includes/20-seo.php includes/22-terminos.php
-msgid "Unknown SEO plugin."
-msgstr "Plugin de SEO desconocido."
+#: includes/20-seo.php
+msgid "AIOSEO is not available."
+msgstr "AIOSEO no está disponible."
 
 #: includes/20-seo.php
 msgid "AIOSEO model not found."
 msgstr "No se encuentran los datos de AIOSEO."
 
-#: includes/20-seo.php
-msgid "Missing post ID."
-msgstr "Falta la entrada."
-
-#: includes/20-seo.php
-msgid "AIOSEO is not available."
-msgstr "AIOSEO no está disponible."
-
 #: includes/20-seo.php includes/22-terminos.php
 msgid "SEO updated on \"%1$s\": %2$s"
 msgstr "SEO actualizado en «%1$s»: %2$s"
+
+#: includes/21-seo-ajustes.php
+msgid "The site has no SEO plugin klevAI can set up (Yoast, Rank Math, AIOSEO or SEOPress)."
+msgstr "La web no tiene un plugin de SEO que klevAI pueda configurar (Yoast, Rank Math, AIOSEO o SEOPress)."
+
+#: includes/21-seo-ajustes.php
+msgid "%1$s cannot be set in %2$s."
+msgstr "%1$s no se puede cambiar en %2$s."
+
+#: includes/21-seo-ajustes.php
+msgid "The SEO settings are already like that."
+msgstr "Los ajustes de SEO ya estaban así."
+
+#: includes/21-seo-ajustes.php
+msgid "%1$d SEO settings changed in %2$s"
+msgstr "%1$d ajustes de SEO cambiados en %2$s"
+
+#: includes/21-seo-campos.php
+msgid "With AIOSEO the preview shows the new values only."
+msgstr "Con AIOSEO la vista previa solo enseña los valores nuevos."
+
+#: includes/21-seo-campos.php
+msgid "The SEO fields already had these values."
+msgstr "Los campos de SEO ya tenían estos valores."
+
+#: includes/21-seo-campos.php
+msgid "Missing post ID."
+msgstr "Falta la entrada."
+
+#: includes/21b-seo-mapa.php
+msgid "The URL does not point to any published page or post."
+msgstr "La dirección no corresponde a ninguna página o entrada publicada."
+
+#: includes/21b-seo-mapa.php includes/53c-entradas-extra.php
+msgid "The SEO title has %d characters: Google usually cuts it after 60."
+msgstr "El título SEO tiene %d caracteres: Google suele cortarlo a partir de 60."
+
+#: includes/21b-seo-mapa.php
+msgid "The meta description has %d characters: between 120 and 155 is best."
+msgstr "La metadescripción tiene %d caracteres: lo mejor es entre 120 y 155."
 
 #: includes/22-terminos.php
 msgid "Missing term ID."
@@ -619,6 +703,10 @@ msgid "Term not found."
 msgstr "No se encuentra la categoría."
 
 #: includes/22-terminos.php
+msgid "Unknown SEO plugin."
+msgstr "Plugin de SEO desconocido."
+
+#: includes/22-terminos.php
 msgid "Invalid term data for undo."
 msgstr "No se puede deshacer: faltan datos de la categoría."
 
@@ -630,11 +718,11 @@ msgstr "No se encuentran categorías."
 msgid "The post is not valid."
 msgstr "La entrada no es válida."
 
-#: includes/24-enlaces.php
-msgid "You must send between 1 and 10 links."
-msgstr "Hay que mandar entre 1 y 10 enlaces."
+#: includes/24-enlaces.php includes/24b-enlaces-elementor.php
+msgid "You must send between 1 and 30 links."
+msgstr "Tienes que mandar entre 1 y 30 enlaces."
 
-#: includes/24-enlaces.php
+#: includes/24-enlaces.php includes/24b-enlaces-elementor.php
 msgid "No internal links could be added."
 msgstr "No se ha podido poner ningún enlace interno."
 
@@ -643,6 +731,134 @@ msgid "%1$d link added, %2$d not found"
 msgid_plural "%1$d links added, %2$d not found"
 msgstr[0] "%1$d enlace puesto, %2$d no encontrados"
 msgstr[1] "%1$d enlaces puestos, %2$d no encontrados"
+
+#: includes/24b-enlaces-destino.php
+msgid "Send the list of links to change: cambios [{de, a}]."
+msgstr "Manda la lista de enlaces que cambiar: cambios [{de, a}]."
+
+#: includes/24b-enlaces-destino.php
+msgid "Each change needs «de» and a full «a» address (https://…)."
+msgstr "Cada cambio necesita «de» y una dirección «a» completa (https://…)."
+
+#: includes/24b-enlaces-destino.php
+msgid "Menu item not found."
+msgstr "No se encuentra el elemento del menú."
+
+#: includes/24b-enlaces-destino.php includes/27-acf-autores.php includes/52b-pagina-texto.php includes/53-entradas.php includes/53c-entradas-extra.php includes/55b-elementor-base.php
+msgid "You are not allowed to edit this content."
+msgstr "No tienes permiso para editar este contenido."
+
+#: includes/24b-enlaces-destino.php
+msgid "None of these links is on this page."
+msgstr "Ninguno de estos enlaces está en esta página."
+
+#: includes/24b-enlaces-destino.php
+msgid "Menu link updated."
+msgstr "Enlace del menú cambiado."
+
+#: includes/24b-enlaces-destino.php includes/52b-pagina-texto.php
+msgid "Could not update the page content."
+msgstr "No se pudo actualizar el contenido de la página."
+
+#: includes/24b-enlaces-destino.php
+msgid "%1$d link(s) now point to the final address on \"%2$s\"."
+msgstr "%1$d enlace(s) apuntan ya a la dirección final en «%2$s»."
+
+#: includes/24b-enlaces-elementor.php
+msgid "%1$d links added in Elementor, %2$d not found"
+msgstr "%1$d enlaces añadidos en Elementor, %2$d sin encontrar"
+
+#: includes/24b-enlaces-elementor.php
+msgid "Not found in the text widgets: %s"
+msgstr "No está en los widgets de texto: %s"
+
+#: includes/24b-enlaces-elementor.php
+msgid "%d links would be added"
+msgstr "Se añadirían %d enlaces"
+
+#: includes/24c-relacionados.php
+msgid "You may also like"
+msgstr "Te puede interesar"
+
+#: includes/24c-relacionados.php
+msgid "The related block is already like that."
+msgstr "El bloque de relacionados ya estaba así."
+
+#: includes/24c-relacionados.php
+msgid "Related block with %d links"
+msgstr "Bloque de relacionados con %d enlaces"
+
+#: includes/26-menus.php
+msgid "The menu item was not found."
+msgstr "No se encuentra el elemento del menú."
+
+#: includes/26-menus.php
+msgid "The menu was not found."
+msgstr "No se encuentra el menú."
+
+#: includes/26-menus.php
+msgid "You are not allowed to edit menus."
+msgstr "No tienes permiso para cambiar los menús."
+
+#: includes/26-menus.php
+msgid "The page to link is not published."
+msgstr "La página que quieres enlazar no está publicada."
+
+#: includes/26-menus.php
+msgid "A new menu item needs a title and a page (post_id) or an address (url)."
+msgstr "Un elemento nuevo del menú necesita un título y una página (post_id) o una dirección (url)."
+
+#: includes/26-menus.php
+msgid "The menu item is already like that."
+msgstr "El elemento del menú ya estaba así."
+
+#: includes/26-menus.php
+msgid "Could not save the menu item."
+msgstr "No se ha podido guardar el elemento del menú."
+
+#: includes/26-menus.php
+msgid "Menu item \"%s\" saved"
+msgstr "Elemento del menú «%s» guardado"
+
+#: includes/27-acf-autores.php
+msgid "Advanced Custom Fields is not active on this site."
+msgstr "Advanced Custom Fields no está activo en esta web."
+
+#: includes/27-acf-autores.php
+msgid "That ACF field does not exist for this content."
+msgstr "Ese campo de ACF no existe para este contenido."
+
+#: includes/27-acf-autores.php
+msgid "klevAI only changes text fields, not fields of type %s."
+msgstr "klevAI solo cambia campos de texto, no campos de tipo %s."
+
+#: includes/27-acf-autores.php
+msgid "This field needs a number."
+msgstr "Este campo necesita un número."
+
+#: includes/27-acf-autores.php
+msgid "The field already has that value."
+msgstr "El campo ya tenía ese valor."
+
+#: includes/27-acf-autores.php
+msgid "ACF field %s changed"
+msgstr "Campo de ACF %s cambiado"
+
+#: includes/27-acf-autores.php
+msgid "That user does not exist or does not write on the site."
+msgstr "Ese usuario no existe o no escribe en la web."
+
+#: includes/27-acf-autores.php
+msgid "You are not allowed to edit this user."
+msgstr "No tienes permiso para cambiar este usuario."
+
+#: includes/27-acf-autores.php
+msgid "The biography is already like that."
+msgstr "La biografía ya estaba así."
+
+#: includes/27-acf-autores.php
+msgid "Author biography changed"
+msgstr "Biografía del autor cambiada"
 
 #: includes/30-schema.php
 msgid "Missing field: %s"
@@ -893,8 +1109,8 @@ msgid "Landing \"%1$s\" published at /%2$s."
 msgstr "Página «%1$s» publicada en /%2$s."
 
 #: includes/50-landings.php
-msgid "Could not delete the landing page."
-msgstr "No se ha podido borrar la página de anuncios."
+msgid "Could not move the landing page to the trash."
+msgstr "No se ha podido mandar la landing a la papelera."
 
 #: includes/50-landings.php
 msgid "Could not restore the previous landing content."
@@ -924,39 +1140,11 @@ msgstr "No se ha podido sacar la página de la papelera."
 msgid "klevAI landing (full screen)"
 msgstr "Página de klevAI (pantalla completa)"
 
-#: includes/52-paginas.php
-msgid "The URL does not point to a published page or post."
-msgstr "La dirección no corresponde a una página o entrada publicada."
-
-#: includes/52-paginas.php includes/53-entradas.php
-msgid "You are not allowed to edit this content."
-msgstr "No tienes permiso para editar este contenido."
-
-#: includes/52-paginas.php
-msgid "The text to replace cannot be empty."
-msgstr "El texto que se quiere cambiar no puede estar vacío."
-
-#: includes/52-paginas.php
-msgid "The text does not appear or appears more than once."
-msgstr "El texto no aparece o aparece más de una vez."
-
-#: includes/52-paginas.php
-msgid "Could not update the page content."
-msgstr "No se pudo actualizar el contenido de la página."
-
-#: includes/52-paginas.php
-msgid "Text updated on \"%s\"."
-msgstr "Texto actualizado en «%s»."
-
-#: includes/52-paginas.php
-msgid "Could not restore the previous page content."
-msgstr "No se pudo recuperar el contenido anterior de la página."
-
-#: includes/52-paginas.php
+#: includes/52-paginas.php includes/54-pagina-modelo.php
 msgid "You are not allowed to create page drafts."
 msgstr "No tienes permiso para crear borradores de páginas."
 
-#: includes/52-paginas.php
+#: includes/52-paginas.php includes/54-pagina-modelo.php
 msgid "Could not create the draft page."
 msgstr "No se pudo crear el borrador de la página."
 
@@ -964,17 +1152,65 @@ msgstr "No se pudo crear el borrador de la página."
 msgid "Draft page \"%1$s\" created (ID %2$s). Edit: %3$s"
 msgstr "Borrador de página «%1$s» creado (ID %2$s). Editar: %3$s"
 
-#: includes/52-paginas.php
+#: includes/52-paginas.php includes/54-pagina-modelo.php
 msgid "You are not allowed to move this draft to the trash."
 msgstr "No tienes permiso para mandar este borrador a la papelera."
 
-#: includes/52-paginas.php
+#: includes/52-paginas.php includes/54-pagina-modelo.php
 msgid "The trash is disabled, so the draft would be deleted permanently."
 msgstr "La papelera está desactivada, así que el borrador se borraría para siempre."
 
-#: includes/52-paginas.php
+#: includes/52-paginas.php includes/54-pagina-modelo.php
 msgid "Could not move the draft page to the trash."
 msgstr "No se pudo mandar el borrador de la página a la papelera."
+
+#: includes/52b-pagina-texto.php
+msgid "The URL does not point to a page, post or product of this site."
+msgstr "La dirección no es de una página, entrada o producto de esta web."
+
+#: includes/52b-pagina-texto.php
+msgid "Say what to change: buscar and poner, or a list of cambios."
+msgstr "Di qué cambiar: buscar y poner, o una lista de cambios."
+
+#: includes/52b-pagina-texto.php includes/56-elementor-texto.php
+msgid "The text to replace cannot be empty."
+msgstr "El texto que se quiere cambiar no puede estar vacío."
+
+#: includes/52b-pagina-texto.php includes/56-elementor-texto.php
+msgid "The text \"%s\" is not on the page."
+msgstr "El texto «%s» no está en la página."
+
+#: includes/52b-pagina-texto.php
+msgid "The text \"%1$s\" appears %2$d times: say aparicion \"todas\" or which one (1, 2…)."
+msgstr "El texto «%1$s» sale %2$d veces: di aparicion «todas» o cuál (1, 2…)."
+
+#: includes/52b-pagina-texto.php includes/56-elementor-texto.php
+msgid "The text \"%1$s\" appears %2$d time(s) only."
+msgstr "El texto «%1$s» solo sale %2$d vez/veces."
+
+#: includes/52b-pagina-texto.php
+msgid "%1$d text(s) updated on \"%2$s\"."
+msgstr "%1$d texto(s) cambiados en «%2$s»."
+
+#: includes/52b-pagina-texto.php
+msgid "The page no longer exists."
+msgstr "La página ya no existe."
+
+#: includes/52b-pagina-texto.php
+msgid "This change was made with an older version of the plugin and undoing it could delete later edits: undo it by hand in WordPress."
+msgstr "Este cambio se hizo con una versión anterior del plugin y deshacerlo podría borrar cambios posteriores: deshazlo a mano en WordPress."
+
+#: includes/52b-pagina-texto.php
+msgid "Could not restore the previous text."
+msgstr "No se ha podido devolver el texto anterior."
+
+#: includes/53-entradas.php
+msgid "The chosen author does not exist or cannot write posts."
+msgstr "El autor elegido no existe o no puede escribir entradas."
+
+#: includes/53-entradas.php
+msgid "You are not allowed to publish posts in the name of another user."
+msgstr "No tienes permiso para publicar entradas a nombre de otro usuario."
 
 #: includes/53-entradas.php
 msgid "The date is not valid. Use a format like 2026-11-03T09:00:00+01:00."
@@ -1008,7 +1244,7 @@ msgstr "No se pudo añadir la imagen a la biblioteca de medios."
 msgid "The featured image is not a valid image of the media library."
 msgstr "La imagen destacada no es una imagen válida de la biblioteca de medios."
 
-#: includes/53-entradas.php
+#: includes/53-entradas.php includes/53c-entradas-extra.php
 msgid "You are not allowed to create posts."
 msgstr "No tienes permiso para crear entradas."
 
@@ -1056,6 +1292,70 @@ msgstr "El contenido anterior ya no está disponible."
 msgid "Could not restore the post."
 msgstr "No se pudo recuperar la entrada."
 
+#: includes/53c-entradas-extra.php
+msgid "The meta description has %d characters: between 70 and 160 is best."
+msgstr "La metadescripción tiene %d caracteres: lo mejor es entre 70 y 160."
+
+#: includes/53c-entradas-extra.php
+msgid "%d images from other sites will be copied to the media library."
+msgstr "Se copiarán a la mediateca %d imágenes de otras webs."
+
+#: includes/53c-entradas-extra.php
+msgid "%d images are loaded from other sites. Send imagenes_mediateca to copy them to the media library."
+msgstr "%d imágenes se cargan desde otras webs. Manda imagenes_mediateca para copiarlas a la mediateca."
+
+#: includes/53c-entradas-extra.php
+msgid "The post will be published straight away."
+msgstr "La entrada se publicará en el momento."
+
+#: includes/53c-entradas-extra.php
+msgid "%1$d words: %2$s"
+msgstr "%1$d palabras: %2$s"
+
+#: includes/53c-entradas-extra.php
+msgid "The site uses the block editor: the text will be saved as blocks."
+msgstr "La web usa el editor de bloques: el texto se guardará en bloques."
+
+#: includes/53c-entradas-extra.php
+msgid "A new post \"%s\" would be created."
+msgstr "Se crearía la entrada nueva «%s»."
+
+#: includes/53c-entradas-extra.php
+msgid "%1$d fields of \"%2$s\" would change."
+msgstr "Cambiarían %1$d campos de «%2$s»."
+
+#: includes/54-pagina-modelo.php
+msgid "The model page does not exist."
+msgstr "La página modelo no existe."
+
+#: includes/54-pagina-modelo.php
+msgid "Every change needs the text to replace."
+msgstr "Cada cambio necesita el texto que sustituir."
+
+#: includes/54-pagina-modelo.php
+msgid "The Elementor data of the model cannot be read."
+msgstr "No se pueden leer los datos de Elementor del modelo."
+
+#: includes/54-pagina-modelo.php
+msgid "These texts do not appear in the model: %s"
+msgstr "Estos textos no están en el modelo: %s"
+
+#: includes/54-pagina-modelo.php
+msgid "Draft at /%1$s/ made with %2$s."
+msgstr "Borrador en /%1$s/ hecho con %2$s."
+
+#: includes/54-pagina-modelo.php
+msgid "PPC landing: noindex and out of the sitemap."
+msgstr "Landing de PPC: noindex y fuera del sitemap."
+
+#: includes/54-pagina-modelo.php
+msgid "Draft \"%1$s\" would be created from \"%2$s\"."
+msgstr "Se crearía el borrador «%1$s» a partir de «%2$s»."
+
+#: includes/54-pagina-modelo.php
+msgid "Draft page \"%1$s\" (ID %2$d) created from \"%3$s\"."
+msgstr "Borrador «%1$s» (ID %2$d) creado a partir de «%3$s»."
+
 #: includes/55-elementor.php
 msgid "Elementor Pro is not active."
 msgstr "Elementor Pro no está activo."
@@ -1087,6 +1387,186 @@ msgstr "Dónde se ve la plantilla «%1$s» actualizado: +%2$d, -%3$d"
 #: includes/55-elementor.php
 msgid "Could not restore the template."
 msgstr "No se ha podido recuperar la plantilla."
+
+#: includes/55b-elementor-base.php
+msgid "Elementor is not active on this site."
+msgstr "Elementor no está activo en esta web."
+
+#: includes/55b-elementor-base.php
+msgid "The URL or id does not point to a page, post or Elementor template."
+msgstr "La dirección o el id no son de una página, entrada o plantilla de Elementor."
+
+#: includes/55b-elementor-base.php
+msgid "This content is not built with Elementor."
+msgstr "Este contenido no está hecho con Elementor."
+
+#: includes/55b-elementor-base.php
+msgid "The Elementor content of this page could not be read."
+msgstr "No se ha podido leer el contenido de Elementor de esta página."
+
+#: includes/55b-elementor-base.php
+msgid "The Elementor content could not be saved without breaking it."
+msgstr "No se ha podido guardar el contenido de Elementor sin romperlo."
+
+#: includes/56-elementor-texto.php
+msgid "The text \"%1$s\" appears %2$d times: only the first is changed. Use aparicion \"todas\" or a number."
+msgstr "El texto «%1$s» sale %2$d veces: solo se cambia el primero. Usa aparicion «todas» o un número."
+
+#: includes/56-elementor-texto.php
+msgid "%1$d Elementor text(s) changed on \"%2$s\"."
+msgstr "%1$d texto(s) de Elementor cambiados en «%2$s»."
+
+#: includes/57-textos-tienda.php includes/92-lecturas-negocio.php
+msgid "WooCommerce is not active on this site."
+msgstr "WooCommerce no está activo en esta web."
+
+#: includes/57-textos-tienda.php
+msgid "Give the new description, the new short description or both."
+msgstr "Da la descripción nueva, la descripción corta nueva o las dos."
+
+#: includes/57-textos-tienda.php
+msgid "The product was not found. Give its ID or its address."
+msgstr "No se encuentra el producto. Da su ID o su dirección."
+
+#: includes/57-textos-tienda.php includes/58-bloque-ppc.php includes/58b-merchant.php
+msgid "You are not allowed to edit this product."
+msgstr "No tienes permiso para cambiar este producto."
+
+#: includes/57-textos-tienda.php
+msgid "The product already has these texts."
+msgstr "El producto ya tiene estos textos."
+
+#: includes/57-textos-tienda.php
+msgid "Could not update the product."
+msgstr "No se ha podido cambiar el producto."
+
+#: includes/57-textos-tienda.php
+msgid "Product texts updated: \"%s\"."
+msgstr "Textos del producto cambiados: «%s»."
+
+#: includes/57-textos-tienda.php includes/57b-textos-termino.php
+msgid "The text has changed since klevAI changed it: undo it by hand."
+msgstr "El texto ha cambiado desde que lo cambió klevAI: deshazlo a mano."
+
+#: includes/57-textos-tienda.php includes/57b-textos-termino.php
+msgid "The previous text is no longer available."
+msgstr "El texto anterior ya no está disponible."
+
+#: includes/57-textos-tienda.php
+msgid "Could not restore the product."
+msgstr "No se ha podido devolver el producto a como estaba."
+
+#: includes/57-textos-tienda.php
+msgid "The address changes: /%s will redirect (301) to the new one."
+msgstr "Cambia la dirección: /%s redirigirá (301) a la nueva."
+
+#: includes/57b-textos-termino.php
+msgid "That kind of category does not exist on this site."
+msgstr "Ese tipo de categoría no existe en esta web."
+
+#: includes/57b-textos-termino.php includes/58-bloque-ppc.php
+msgid "The category was not found."
+msgstr "No se encuentra la categoría."
+
+#: includes/57b-textos-termino.php includes/58-bloque-ppc.php
+msgid "You are not allowed to edit this category."
+msgstr "No tienes permiso para cambiar esta categoría."
+
+#: includes/57b-textos-termino.php
+msgid "Give the new description, name or slug."
+msgstr "Da la descripción, el nombre o el slug nuevos."
+
+#: includes/57b-textos-termino.php
+msgid "The category already has these texts."
+msgstr "La categoría ya tiene estos textos."
+
+#: includes/57b-textos-termino.php
+msgid "Could not update the category."
+msgstr "No se ha podido cambiar la categoría."
+
+#: includes/57b-textos-termino.php
+msgid "Category description updated: \"%s\"."
+msgstr "Descripción de la categoría cambiada: «%s»."
+
+#: includes/57b-textos-termino.php
+msgid "Could not restore the category."
+msgstr "No se ha podido devolver la categoría a como estaba."
+
+#: includes/58-bloque-ppc.php includes/58b-merchant.php
+msgid "The product was not found."
+msgstr "No se encuentra el producto."
+
+#: includes/58-bloque-ppc.php
+msgid "Say which product (producto_id) or category (termino_id)."
+msgstr "Di qué producto (producto_id) o categoría (termino_id)."
+
+#: includes/58-bloque-ppc.php
+msgid "Send the html of the block, or quitar to take it away."
+msgstr "Manda el html del bloque, o quitar para quitarlo."
+
+#: includes/58-bloque-ppc.php
+msgid "The PPC block is already like that."
+msgstr "El bloque de PPC ya estaba así."
+
+#: includes/58-bloque-ppc.php
+msgid "PPC block removed"
+msgstr "Bloque de PPC quitado"
+
+#: includes/58-bloque-ppc.php
+msgid "PPC block saved"
+msgstr "Bloque de PPC guardado"
+
+#: includes/58-bloque-ppc.php
+msgid "Only visitors who come from an ad see this block. The description for organic search does not change."
+msgstr "Este bloque solo lo ven las visitas que llegan de un anuncio. La descripción para la búsqueda orgánica no cambia."
+
+#: includes/58b-merchant.php
+msgid "The GTIN must have 8, 12, 13 or 14 digits."
+msgstr "El GTIN tiene que tener 8, 12, 13 o 14 cifras."
+
+#: includes/58b-merchant.php
+msgid "No feed plugin found (Google for WooCommerce or Product Feed PRO): only the GTIN of WooCommerce is saved."
+msgstr "No hay plugin de feed (Google for WooCommerce o Product Feed PRO): solo se guarda el GTIN de WooCommerce."
+
+#: includes/58b-merchant.php
+msgid "The product data is already like that."
+msgstr "Los datos del producto ya estaban así."
+
+#: includes/58b-merchant.php
+msgid "Merchant Center data saved (%s)"
+msgstr "Datos de Merchant Center guardados (%s)"
+
+#: includes/59-fragmentos.php
+msgid "The snippet needs an id."
+msgstr "El fragmento necesita un id."
+
+#: includes/59-fragmentos.php
+msgid "That snippet was not there."
+msgstr "Ese fragmento no estaba."
+
+#: includes/59-fragmentos.php
+msgid "Only a user who can add unfiltered HTML can add JavaScript or HTML."
+msgstr "Solo un usuario que puede poner HTML sin filtrar puede poner JavaScript o HTML."
+
+#: includes/59-fragmentos.php
+msgid "There are too many snippets already."
+msgstr "Ya hay demasiados fragmentos."
+
+#: includes/59-fragmentos.php
+msgid "The snippet is already like that."
+msgstr "El fragmento ya estaba así."
+
+#: includes/59-fragmentos.php
+msgid "Snippet %s removed"
+msgstr "Fragmento %s quitado"
+
+#: includes/59-fragmentos.php
+msgid "Snippet %s saved"
+msgstr "Fragmento %s guardado"
+
+#: includes/59-fragmentos.php
+msgid "JavaScript and HTML run on every page of the site: check it on the preview of a page before going live."
+msgstr "El JavaScript y el HTML se cargan en todas las páginas de la web: compruébalo en la vista previa de una página antes de publicarlo."
 
 #: includes/60-redirecciones.php
 msgid "The home page cannot be redirected."
@@ -1121,16 +1601,48 @@ msgid "Redirect loop or chain"
 msgstr "Redirección en bucle o en cadena"
 
 #: includes/60-redirecciones.php
+msgid "Address /%s marked as gone (410)"
+msgstr "Dirección /%s marcada como que ya no existe (410)"
+
+#: includes/60-redirecciones.php
 msgid "Redirect added for /%s"
 msgstr "Redirección puesta para /%s"
 
-#: includes/60-redirecciones.php
+#: includes/60-redirecciones.php includes/60b-redirecciones-previa.php
 msgid "That redirect was not there."
 msgstr "Esa redirección no estaba puesta."
 
 #: includes/60-redirecciones.php
 msgid "Redirect removed for /%s"
 msgstr "Redirección quitada de /%s"
+
+#: includes/60b-redirecciones-previa.php
+msgid "/%s is a live page of the site: visitors will no longer see it."
+msgstr "/%s es una página viva de la web: las visitas dejarán de verla."
+
+#: includes/60b-redirecciones-previa.php
+msgid "This address already had a redirect: it will be replaced."
+msgstr "Esta dirección ya tenía una redirección: se sustituye."
+
+#: includes/60c-redirecciones-cadenas.php
+msgid "/%s is part of a redirect loop: fix it by hand."
+msgstr "/%s forma parte de un bucle de redirecciones: arréglalo a mano."
+
+#: includes/60c-redirecciones-cadenas.php
+msgid "/%1$s is a chain in %2$s: klevAI does not change redirects of other plugins."
+msgstr "/%1$s es una cadena en %2$s: klevAI no cambia redirecciones de otros plugins."
+
+#: includes/60c-redirecciones-cadenas.php
+msgid "No redirect chains of klevAI to fix."
+msgstr "No hay cadenas de redirecciones de klevAI que arreglar."
+
+#: includes/60c-redirecciones-cadenas.php
+msgid "%d chained redirects now go straight to the end"
+msgstr "%d redirecciones encadenadas van ya directas al final"
+
+#: includes/60c-redirecciones-cadenas.php
+msgid "%d chained redirects would go straight to the end"
+msgstr "%d redirecciones encadenadas irían directas al final"
 
 #: includes/62-registro-404.php
 msgid "404 tracking is now on"
@@ -1143,6 +1655,46 @@ msgstr "El registro de errores 404 está apagado"
 #: includes/62-registro-404.php
 msgid "The routes list is required."
 msgstr "Falta la lista de direcciones."
+
+#: includes/63-comentarios.php
+msgid "Comment not found."
+msgstr "No se encuentra el comentario."
+
+#: includes/63-comentarios.php
+msgid "The comment is in the trash: restore it in WordPress first."
+msgstr "El comentario está en la papelera: recupéralo antes en WordPress."
+
+#: includes/63-comentarios.php
+msgid "Could not change the comment status."
+msgstr "No se ha podido cambiar el estado del comentario."
+
+#: includes/63-comentarios.php
+msgid "Comment marked as %s."
+msgstr "Comentario marcado como %s."
+
+#: includes/64-plugins.php
+msgid "klevAI Conector cannot be turned off from klevAI."
+msgstr "klevAI Conector no se puede desactivar desde klevAI."
+
+#: includes/64-plugins.php
+msgid "This plugin is not in the list klevAI can turn on or off (cache, performance, consent, SEO and redirects)."
+msgstr "Este plugin no está en la lista que klevAI puede activar o desactivar (caché, velocidad, consentimiento, SEO y redirecciones)."
+
+#: includes/64-plugins.php
+msgid "The plugin is not installed on this site: klevAI does not install plugins."
+msgstr "El plugin no está instalado en esta web: klevAI no instala plugins."
+
+#: includes/64-plugins.php
+msgid "WordPress could not activate the plugin: %s"
+msgstr "WordPress no ha podido activar el plugin: %s"
+
+#: includes/64-plugins.php
+msgid "Plugin %s activated."
+msgstr "Plugin %s activado."
+
+#: includes/64-plugins.php
+msgid "Plugin %s deactivated."
+msgstr "Plugin %s desactivado."
 
 #: includes/70-hreflang.php
 msgid "The list of pages is not valid."
@@ -1260,6 +1812,114 @@ msgstr "Descripción puesta en %d imágenes"
 msgid "Nothing to undo."
 msgstr "No hay nada que deshacer."
 
+#: includes/87b-imagenes-subir.php
+msgid "Send the image address (url) or the file (base64)."
+msgstr "Manda la dirección de la imagen (url) o el fichero (base64)."
+
+#: includes/87b-imagenes-subir.php
+msgid "The image address must be public and use https."
+msgstr "La dirección de la imagen tiene que ser pública y con https."
+
+#: includes/87b-imagenes-subir.php
+msgid "The image is larger than 10 MB."
+msgstr "La imagen pesa más de 10 MB."
+
+#: includes/87b-imagenes-subir.php
+msgid "The file is not valid base64."
+msgstr "El fichero no es un base64 válido."
+
+#: includes/87b-imagenes-subir.php
+msgid "The image could not be downloaded: %s"
+msgstr "No se ha podido descargar la imagen: %s"
+
+#: includes/87b-imagenes-subir.php
+msgid "The image has no alternative text (alt)."
+msgstr "La imagen no tiene texto alternativo (alt)."
+
+#: includes/87b-imagenes-subir.php
+msgid "The file is not an image (JPG, PNG, GIF, WebP or AVIF)."
+msgstr "El fichero no es una imagen (JPG, PNG, GIF, WebP o AVIF)."
+
+#: includes/87b-imagenes-subir.php
+msgid "The image could not be added to the media library: %s"
+msgstr "No se ha podido añadir la imagen a la mediateca: %s"
+
+#: includes/87b-imagenes-subir.php
+msgid "Image \"%s\" added to the media library."
+msgstr "Imagen «%s» añadida a la mediateca."
+
+#: includes/87b-imagenes-subir.php
+msgid "The image is no longer in the media library."
+msgstr "La imagen ya no está en la mediateca."
+
+#: includes/87b-imagenes-subir.php
+msgid "The image is used on the site: it is kept. Remove it from those pages first."
+msgstr "La imagen se usa en la web: se conserva. Quítala antes de esas páginas."
+
+#: includes/87b-imagenes-subir.php
+msgid "The media trash is disabled on this site, so the image would be deleted for good: it is kept."
+msgstr "La papelera de medios está desactivada en esta web y la imagen se borraría para siempre: se conserva."
+
+#: includes/87b-imagenes-subir.php
+msgid "Could not move the image to the trash."
+msgstr "No se ha podido mandar la imagen a la papelera."
+
+#: includes/88b-cache-demanda.php
+msgid "Elementor is not active."
+msgstr "Elementor no está activo."
+
+#: includes/88b-cache-demanda.php
+msgid "Emptying the cache of the whole site needs confirmar_todo: true."
+msgstr "Vaciar la caché de toda la web necesita confirmar_todo: true."
+
+#: includes/88b-cache-demanda.php
+msgid "Say which pages to empty (post_ids or urls) or todo: true."
+msgstr "Di qué páginas vaciar (post_ids o urls) o todo: true."
+
+#: includes/88b-cache-demanda.php
+msgid "No cache plugin detected on this site."
+msgstr "No se ha encontrado ningún plugin de caché en esta web."
+
+#: includes/88b-cache-demanda.php
+msgid "Cache emptied for the whole site: %s"
+msgstr "Caché vaciada en toda la web: %s"
+
+#: includes/88b-cache-demanda.php
+msgid "Not a WordPress page and Cloudflare is not configured: nothing to empty."
+msgstr "No es una página de WordPress y Cloudflare no está configurado: no hay nada que vaciar."
+
+#: includes/88b-cache-demanda.php
+msgid "Cache emptied for %d page(s)."
+msgstr "Caché vaciada en %d página(s)."
+
+#: includes/88c-cloudflare.php
+msgid "Cloudflare is not configured in klevAI."
+msgstr "Cloudflare no está configurado en klevAI."
+
+#: includes/88c-cloudflare.php
+msgid "Cloudflare did not accept the purge: check the zone and that the token can purge cache."
+msgstr "Cloudflare no ha aceptado el vaciado: revisa la zona y que el token pueda vaciar la caché."
+
+#: includes/88c-cloudflare.php
+msgid "Cloudflare key removed from klevAI."
+msgstr "Clave de Cloudflare quitada de klevAI."
+
+#: includes/88c-cloudflare.php
+msgid "Send the Cloudflare zone id (32 characters) and a token that can purge cache."
+msgstr "Manda el id de zona de Cloudflare (32 caracteres) y un token que pueda vaciar la caché."
+
+#: includes/88c-cloudflare.php
+msgid "Cloudflare does not accept this token. Nothing has been saved."
+msgstr "Cloudflare no acepta este token. No se ha guardado nada."
+
+#: includes/88c-cloudflare.php
+msgid "Cloudflare connected to empty the cache."
+msgstr "Cloudflare conectado para vaciar la caché."
+
+#: includes/88c-cloudflare.php
+msgid "The previous Cloudflare token is not stored for security. Send the key again to restore it."
+msgstr "El token anterior de Cloudflare no se guarda por seguridad. Manda la clave otra vez para recuperarlo."
+
 #: includes/89-velocidad.php
 msgid "At least one speed option is required."
 msgstr "Hace falta al menos un ajuste de velocidad."
@@ -1287,3 +1947,7 @@ msgstr "Chat quitado de la web"
 #: includes/91-lecturas.php
 msgid "Unused means klevAI did not find the image in content, custom fields, menus, widgets or theme settings. It is a detection, not a guarantee: check before deleting anything."
 msgstr "«Sin uso» significa que klevAI no ha encontrado la imagen en contenidos, campos personalizados, menús, widgets ni ajustes del tema. Es una detección, no una garantía: comprueba antes de borrar nada."
+
+#: includes/92-lecturas-negocio.php
+msgid "Give desde and hasta (YYYY-MM-DD), at most one year apart."
+msgstr "Da desde y hasta (AAAA-MM-DD), con un año de diferencia como mucho."

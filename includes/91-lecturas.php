@@ -631,13 +631,17 @@ function klevai_lecturas_cadenas( $redirecciones ) {
 }
 
 /**
- * Redirect chains and loops among the redirects klevAI saved. Read only.
+ * Redirect chains and loops among all the redirects of the site. Read only.
  *
  * @return array
  */
 function klevai_lecturas_cadenas_redirecciones() {
-	$guardadas = function_exists( 'klevai_redirecciones_guardadas' ) ? klevai_redirecciones_guardadas() : array();
+	// Todas las de la web (klevAI, Yoast Premium y Redirection), cada cadena con la fuente de su primera regla.
+	$guardadas = function_exists( 'klevai_redirecciones_todas' ) ? klevai_redirecciones_todas() : array();
 	$cadenas   = klevai_lecturas_cadenas( $guardadas );
+	foreach ( $cadenas as $i => $cadena ) {
+		$cadenas[ $i ]['fuente'] = isset( $guardadas[ $cadena['origen'] ]['fuente'] ) ? $guardadas[ $cadena['origen'] ]['fuente'] : 'klevai';
+	}
 
 	return array(
 		'total'   => count( $cadenas ),

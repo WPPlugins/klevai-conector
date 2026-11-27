@@ -182,8 +182,8 @@ function klevai_enlaces_aplicar( $campos ) {
 
     $enlaces = isset( $campos['enlaces'] ) && is_array( $campos['enlaces'] ) ? $campos['enlaces'] : array();
 
-    if ( count( $enlaces ) < 1 || count( $enlaces ) > 10 ) {
-        return new WP_Error( 'enlaces_invalidos', __( 'You must send between 1 and 10 links.', 'klevai-conector' ), array( 'status' => 400 ) );
+    if ( count( $enlaces ) < 1 || count( $enlaces ) > 30 ) {
+        return new WP_Error( 'enlaces_invalidos', __( 'You must send between 1 and 30 links.', 'klevai-conector' ), array( 'status' => 400 ) );
     }
 
     $host                  = strtolower( wp_parse_url( home_url(), PHP_URL_HOST ) );

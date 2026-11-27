@@ -32,113 +32,64 @@ function klevai_registrar_accion( $nombre, $def ) {
 }
 
 /**
- * Guarda el id del registro.
+ * Tanda en curso: las entradas que se guardan mientras dura un lote llevan su id para poder deshacerlo entero.
  */
-function klevai_registro_nuevo_id() {
-    $ultimo = (int) get_option( 'klevai_registro_ultimo', 0 );
-    $ultimo++;
+function klevai_tanda_actual( $tanda = null ) {
+    static $actual = '';
 
-    update_option( 'klevai_registro_ultimo', $ultimo, false );
+    if ( null !== $tanda ) {
+        $actual = (string) $tanda;
+    }
 
-    return $ultimo;
+    return $actual;
 }
 
 /**
- * Guarda una entrada nueva en el registro de cambios.
+ * Guarda una entrada nueva en el registro de cambios (01-registro.php decide dónde).
+ *
+ * @param array $despues Lo que dejó klevAI, para que deshacer compruebe que nadie lo ha cambiado después.
  */
-function klevai_registro_guardar( $accion, $objeto, $resumen, $datos, $antes, $deshecho = false ) {
-    $id = klevai_registro_nuevo_id();
-
+function klevai_registro_guardar( $accion, $objeto, $resumen, $datos, $antes, $deshecho = false, $despues = array() ) {
     $usuario = wp_get_current_user();
     $login   = isset( $usuario->user_login ) ? (string) $usuario->user_login : '';
 
-    $entrada = array(
-        'id'       => $id,
+    return klevai_registro_escribir( array(
         'fecha'    => gmdate( 'c' ),
         'accion'   => $accion,
         'objeto'   => $objeto,
         'resumen'  => $resumen,
         'datos'    => $datos,
         'antes'    => $antes,
+        'despues'  => is_array( $despues ) ? $despues : array(),
         'usuario'  => $login,
+        'tanda'    => klevai_tanda_actual(),
         'deshecho' => (bool) $deshecho,
-    );
-
-    $registro = get_option( 'klevai_registro', array() );
-    if ( ! is_array( $registro ) ) {
-        $registro = array();
-    }
-
-    $registro[] = $entrada;
-    if ( count( $registro ) > 200 ) {
-        $registro = array_slice( $registro, count( $registro ) - 200 );
-    }
-
-    update_option( 'klevai_registro', $registro, false );
-
-    return $id;
+    ) );
 }
 
 /**
  * Busca una entrada del registro.
  */
 function klevai_registro_buscar( $id ) {
-    $id       = absint( $id );
-    $registro = get_option( 'klevai_registro', array() );
+    $filas = klevai_registro_leer( array( 'id' => absint( $id ) ) );
 
-    if ( ! is_array( $registro ) ) {
-        return null;
-    }
-
-    foreach ( $registro as $entrada ) {
-        if ( isset( $entrada['id'] ) && (int) $entrada['id'] === $id ) {
-            return $entrada;
-        }
-    }
-
-    return null;
+    return empty( $filas ) ? null : $filas[0];
 }
 
 /**
  * Marca una entrada como deshecha.
  */
 function klevai_registro_marcar_deshecho( $id ) {
-    $id       = absint( $id );
-    $registro = get_option( 'klevai_registro', array() );
-
-    if ( ! is_array( $registro ) ) {
-        return false;
-    }
-
-    foreach ( $registro as $indice => $entrada ) {
-        if ( isset( $entrada['id'] ) && (int) $entrada['id'] === $id ) {
-            $registro[ $indice ]['deshecho'] = true;
-            update_option( 'klevai_registro', $registro, false );
-
-            return true;
-        }
-    }
-
-    return false;
+    return klevai_registro_poner_deshecho( $id );
 }
 
 /**
- * Lista las últimas entradas, de la más nueva a la más vieja.
+ * Lista las últimas entradas, de la más nueva a la más vieja, sin el «antes» ni el «después».
  */
-function klevai_registro_listar( $limite = 50 ) {
-    $limite   = absint( $limite );
-    $registro = get_option( 'klevai_registro', array() );
-
-    if ( ! is_array( $registro ) || empty( $registro ) ) {
-        return array();
-    }
-
-    $registro = array_slice( $registro, max( 0, count( $registro ) - $limite ) );
-    $registro = array_reverse( $registro );
-
+function klevai_registro_listar( $limite = 50, $tanda = '', $desde_id = 0 ) {
     $salida = array();
-    foreach ( $registro as $entrada ) {
-        unset( $entrada['antes'] );
+    foreach ( klevai_registro_leer( array( 'limite' => $limite, 'tanda' => $tanda, 'desde_id' => $desde_id ) ) as $entrada ) {
+        unset( $entrada['antes'], $entrada['despues'] );
         $salida[] = $entrada;
     }
 
@@ -328,6 +279,77 @@ function klevai_html_permitido() {
 }
 
 /**
+ * Same as klevai_html_permitido() plus the iframe tag, only so klevai_html_videos() can look at it.
+ * Never use it without passing the result through klevai_html_videos().
+ *
+ * @return array
+ */
+function klevai_html_permitido_videos() {
+    $permitido           = klevai_html_permitido();
+    $permitido['iframe'] = array(
+        'src'   => true,
+        'title' => true,
+    );
+
+    return $permitido;
+}
+
+/**
+ * Player address of an embedded video, only from YouTube or Vimeo. Anything else gives ''.
+ *
+ * @param string $src Address found in the iframe.
+ * @return string
+ */
+function klevai_video_src( $src ) {
+    $src = trim( html_entity_decode( (string) $src, ENT_QUOTES, 'UTF-8' ) );
+
+    if ( preg_match( '#^https://(?:www\.)?(?:youtube\.com|youtube-nocookie\.com)/embed/([A-Za-z0-9_-]{11})(?:[?\#].*)?$#', $src, $m ) ) {
+        return 'https://www.youtube-nocookie.com/embed/' . $m[1];
+    }
+
+    if ( preg_match( '#^https://player\.vimeo\.com/video/([0-9]{1,12})(?:\?(.*))?$#', $src, $m ) ) {
+        $url = 'https://player.vimeo.com/video/' . $m[1];
+        if ( isset( $m[2] ) && preg_match( '#(?:^|&)h=([a-f0-9]{6,20})(?:&|$)#', $m[2], $h ) ) {
+            $url .= '?h=' . $h[1];
+        }
+        return $url;
+    }
+
+    return '';
+}
+
+/**
+ * Keeps only YouTube and Vimeo iframes and writes them again with fixed, safe attributes
+ * (sandbox, lazy loading, no other attributes). Every other iframe is removed.
+ *
+ * @param string $html HTML already filtered with klevai_html_permitido_videos().
+ * @return string
+ */
+function klevai_html_videos( $html ) {
+    return (string) preg_replace_callback( '#<iframe\b([^>]*)>(?:.*?</iframe>)?#is', 'klevai_html_video_iframe', (string) $html );
+}
+
+/**
+ * @param array $m Match of klevai_html_videos().
+ * @return string
+ */
+function klevai_html_video_iframe( $m ) {
+    $src = preg_match( '#\ssrc\s*=\s*(["\'])(.*?)\1#is', ' ' . $m[1], $s ) ? klevai_video_src( $s[2] ) : '';
+    if ( '' === $src ) {
+        return '';
+    }
+
+    $titulo = preg_match( '#\stitle\s*=\s*(["\'])(.*?)\1#is', ' ' . $m[1], $t ) ? trim( wp_strip_all_tags( html_entity_decode( $t[2], ENT_QUOTES, 'UTF-8' ) ) ) : '';
+    if ( '' === $titulo ) {
+        $titulo = 'Video';
+    }
+
+    return '<iframe src="' . esc_url( $src ) . '" title="' . esc_attr( $titulo ) . '" width="560" height="315" loading="lazy"'
+        . ' referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen'
+        . ' sandbox="allow-scripts allow-same-origin allow-presentation allow-popups"></iframe>';
+}
+
+/**
  * Sanea una lista de objetos sencillos (p. ej. imágenes con id y alt).
  *
  * Cada elemento es un array de clave => valor; las claves se pasan por sanitize_key y los
@@ -445,11 +467,33 @@ function klevai_validar_datos( $def, $datos ) {
                     return new WP_Error( 'klevai_dato', __( 'Invalid list value.', 'klevai-conector' ), array( 'status' => 400 ) );
                 }
                 break;
+            case 'codigo':
+                // CSS, JS or HTML exactly as written (fragmentos, 59-fragmentos.php). Never PHP.
+                $max = isset( $reglas['max'] ) ? absint( $reglas['max'] ) : 20000;
+                if ( ! is_string( $valor ) || strlen( $valor ) > $max || preg_match( '/<\?(php|=)?/i', $valor ) ) {
+                    return new WP_Error( 'klevai_dato', __( 'The code is too long or contains PHP.', 'klevai-conector' ), array( 'status' => 400 ) );
+                }
+                break;
             case 'json':
                 $valor = klevai_limpiar_json( $valor );
                 if ( is_wp_error( $valor ) ) {
                     return $valor;
                 }
+                break;
+            case 'lista_valores':
+                // Lista simple de textos, URLs o números (sin objetos), como mucho «max» elementos.
+                $max = isset( $reglas['max'] ) ? absint( $reglas['max'] ) : 100;
+                if ( ! is_array( $valor ) || count( $valor ) > $max ) {
+                    /* translators: %1$s: field, %2$d: maximum */
+                    return new WP_Error( 'klevai_dato', sprintf( __( 'The field %1$s must be a list of at most %2$d values.', 'klevai-conector' ), $campo, $max ), array( 'status' => 400 ) );
+                }
+                $lista = array();
+                foreach ( $valor as $uno ) {
+                    if ( is_int( $uno ) || is_string( $uno ) ) {
+                        $lista[] = sanitize_text_field( wp_unslash( (string) $uno ) );
+                    }
+                }
+                $valor = array_values( array_filter( $lista, 'strlen' ) );
                 break;
             case 'lista_objetos':
                 $valor = klevai_limpiar_lista_objetos( $valor, isset( $reglas['max'] ) ? absint( $reglas['max'] ) : 100 );
@@ -458,7 +502,12 @@ function klevai_validar_datos( $def, $datos ) {
                 }
                 break;
             case 'html':
-                $valor = is_string( $valor ) ? wp_kses( $valor, klevai_html_permitido() ) : '';
+                // 'videos' => true (blog posts): YouTube and Vimeo players are kept, rebuilt as a safe iframe.
+                $videos = ! empty( $reglas['videos'] );
+                $valor  = is_string( $valor ) ? wp_kses( $valor, $videos ? klevai_html_permitido_videos() : klevai_html_permitido() ) : '';
+                if ( $videos ) {
+                    $valor = klevai_html_videos( $valor );
+                }
                 if ( '' === $valor || strlen( $valor ) > 300000 ) {
                     return new WP_Error( 'klevai_dato', __( 'HTML is invalid or too large.', 'klevai-conector' ), array( 'status' => 400 ) );
                 }
@@ -485,7 +534,7 @@ function klevai_validar_datos( $def, $datos ) {
 /**
  * Aplica una acción y la guarda en el registro.
  */
-function klevai_aplicar_accion( $nombre, $datos ) {
+function klevai_aplicar_accion( $nombre, $datos, $previa = false ) {
     $acciones = klevai_acciones_registradas();
 
     if ( ! is_string( $nombre ) || ! isset( $acciones[ $nombre ] ) ) {
@@ -499,6 +548,10 @@ function klevai_aplicar_accion( $nombre, $datos ) {
         return $validados;
     }
 
+    if ( $previa ) {
+        return klevai_previsualizar_accion( $nombre, $def, $validados );
+    }
+
     if ( ! isset( $def['aplicar'] ) || ! is_callable( $def['aplicar'] ) ) {
         return new WP_Error( 'klevai_accion', __( 'Action is not available.', 'klevai-conector' ), array( 'status' => 400 ) );
     }
@@ -509,6 +562,15 @@ function klevai_aplicar_accion( $nombre, $datos ) {
         return $resultado;
     }
 
+    // Nada que cambiar: no se apunta en el registro ni se vacía la caché.
+    if ( is_array( $resultado ) && ! empty( $resultado['sin_cambios'] ) ) {
+        return array(
+            'ok'          => true,
+            'sin_cambios' => true,
+            'resumen'     => isset( $resultado['resumen'] ) ? sanitize_text_field( (string) $resultado['resumen'] ) : __( 'Nothing to change.', 'klevai-conector' ),
+        );
+    }
+
     if ( ! is_array( $resultado ) || ! isset( $resultado['resumen'] ) ) {
         return new WP_Error( 'klevai_accion', __( 'Invalid action result.', 'klevai-conector' ), array( 'status' => 500 ) );
     }
@@ -516,16 +578,32 @@ function klevai_aplicar_accion( $nombre, $datos ) {
     $resumen = sanitize_text_field( wp_unslash( (string) $resultado['resumen'] ) );
     $objeto  = isset( $resultado['objeto'] ) ? sanitize_text_field( wp_unslash( (string) $resultado['objeto'] ) ) : 'sitio';
     $antes   = isset( $resultado['antes'] ) && is_array( $resultado['antes'] ) ? $resultado['antes'] : array();
+    $despues = isset( $resultado['despues'] ) && is_array( $resultado['despues'] ) ? $resultado['despues'] : array();
 
     // The text of a post can be long and the log keeps 200 entries in one option: only its size is kept.
     $para_registro = $validados;
+    // Claves y tokens nunca van al registro.
+    foreach ( isset( $def['secretos'] ) && is_array( $def['secretos'] ) ? $def['secretos'] : array() as $secreto ) {
+        if ( isset( $para_registro[ $secreto ] ) ) {
+            $para_registro[ $secreto ] = '***';
+        }
+    }
     if ( 0 === strpos( $nombre, 'entrada.' ) && isset( $para_registro['html'] ) ) {
         $para_registro['html'] = strlen( (string) $para_registro['html'] ) . ' bytes';
     }
 
-    $registro_id = klevai_registro_guardar( $nombre, $objeto, $resumen, $para_registro, $antes );
+    $registro_id = klevai_registro_guardar( $nombre, $objeto, $resumen, $para_registro, $antes, false, $despues );
+    if ( ! $registro_id ) {
+        // Se ha escrito en la web pero no en el registro: se dice, para que nadie crea que se puede deshacer.
+        return new WP_Error( 'klevai_registro', __( 'The change was made but could not be saved in the log, so it cannot be undone from klevAI.', 'klevai-conector' ), array( 'status' => 500 ) );
+    }
 
-    do_action( 'klevai_accion_aplicada', $nombre, $validados );
+    // La caché se vacía solo de la página tocada: si la acción llegó por URL, se le pasa el id resuelto.
+    $para_cache = $validados;
+    if ( empty( $para_cache['post_id'] ) && preg_match( '/^post:(\d+)$/', $objeto, $m ) ) {
+        $para_cache['post_id'] = (int) $m[1];
+    }
+    do_action( 'klevai_accion_aplicada', $nombre, $para_cache );
 
     $respuesta = array(
         'ok'          => true,
@@ -539,6 +617,9 @@ function klevai_aplicar_accion( $nombre, $datos ) {
     }
     if ( isset( $resultado['enlace'] ) && is_string( $resultado['enlace'] ) ) {
         $respuesta['enlace'] = esc_url_raw( $resultado['enlace'] );
+    }
+    if ( isset( $resultado['extra'] ) && is_array( $resultado['extra'] ) ) {
+        $respuesta['extra'] = $resultado['extra'];
     }
 
     return $respuesta;
@@ -569,7 +650,9 @@ function klevai_deshacer( $id ) {
     $datos = isset( $entrada['datos'] ) && is_array( $entrada['datos'] ) ? $entrada['datos'] : array();
     $antes = isset( $entrada['antes'] ) && is_array( $entrada['antes'] ) ? $entrada['antes'] : array();
 
-    $resultado = call_user_func( $acciones[ $nombre ]['deshacer'], $antes, $datos );
+    $despues = isset( $entrada['despues'] ) && is_array( $entrada['despues'] ) ? $entrada['despues'] : array();
+
+    $resultado = call_user_func( $acciones[ $nombre ]['deshacer'], $antes, $datos, $despues );
 
     if ( is_wp_error( $resultado ) ) {
         return $resultado;
@@ -606,6 +689,9 @@ function klevai_plugin_seo() {
     }
     if ( defined( 'AIOSEO_VERSION' ) ) {
         return 'aioseo';
+    }
+    if ( defined( 'SEOPRESS_VERSION' ) ) {
+        return 'seopress';
     }
 
     return '';
@@ -739,21 +825,32 @@ function klevai_rest_accion( $request ) {
         $datos = array();
     }
 
-    $resultado = klevai_aplicar_accion( $nombre, $datos );
-
-    if ( is_wp_error( $resultado ) ) {
-        return $resultado;
-    }
-
-    return $resultado;
+    return klevai_aplicar_accion( $nombre, $datos, klevai_es_previa( $request->get_param( 'previa' ) ) );
 }
 
-function klevai_rest_registro() {
-    return klevai_registro_listar( 50 );
+function klevai_rest_registro( $request = null ) {
+    if ( ! $request ) {
+        return klevai_registro_listar( 50 );
+    }
+    $limite = $request->get_param( 'limite' );
+
+    return klevai_registro_listar(
+        $limite ? absint( $limite ) : 50,
+        sanitize_text_field( (string) $request->get_param( 'tanda' ) ),
+        absint( $request->get_param( 'desde_id' ) )
+    );
 }
 
 function klevai_rest_deshacer( $request ) {
+    $tanda = sanitize_text_field( (string) $request->get_param( 'tanda' ) );
+    if ( '' !== $tanda ) {
+        return klevai_deshacer_tanda( $tanda );
+    }
+
     $id = absint( $request->get_param( 'id' ) );
+    if ( ! $id ) {
+        return new WP_Error( 'klevai_registro', __( 'Say which change to undo (id) or which batch (tanda).', 'klevai-conector' ), array( 'status' => 400 ) );
+    }
 
     return klevai_deshacer( $id );
 }
@@ -811,6 +908,9 @@ function klevai_registrar_rest_nucleo() {
             'datos' => array(
                 'default' => array(),
             ),
+            'previa' => array(
+                'default' => false,
+            ),
         ),
     ) );
 
@@ -827,8 +927,13 @@ function klevai_registrar_rest_nucleo() {
         'args'                => array(
             'id' => array(
                 'type'              => 'integer',
-                'required'          => true,
+                'default'           => 0,
                 'sanitize_callback' => 'absint',
+            ),
+            'tanda' => array(
+                'type'              => 'string',
+                'default'           => '',
+                'sanitize_callback' => 'sanitize_text_field',
             ),
         ),
     ) );

@@ -322,6 +322,8 @@ function klevai_nombre_accion( $accion ) {
 		'conversiones.meta_quitar'    => __( 'Meta pixel removed', 'klevai-conector' ),
 		'entrada.crear'               => __( 'Blog post created', 'klevai-conector' ),
 		'entrada.actualizar'          => __( 'Blog post updated', 'klevai-conector' ),
+		'producto.texto'              => __( 'Product texts', 'klevai-conector' ),
+		'termino.texto'               => __( 'Category texts', 'klevai-conector' ),
 		'velocidad.ajustar'           => __( 'Speed settings', 'klevai-conector' ),
 		'consentimiento.configurar'   => __( 'Cookie consent for Google tags', 'klevai-conector' ),
 		'panel.sugerencias'           => __( 'Suggestions updated', 'klevai-conector' ),

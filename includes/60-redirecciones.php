@@ -143,29 +143,32 @@ function klevai_redirecciones_ruta_destino( $valor ) {
 }
 
 /**
- * Acción: guarda o cambia una redirección.
+ * Prepara una redirección sin guardarla: valida origen, destino y código y mira bucles y cadenas.
+ * 410 = «ya no existe»: no lleva destino.
  *
  * @param array $datos Datos ya validados y saneados.
- * @return array|WP_Error
+ * @return array|WP_Error array( origen, entrada, anterior ).
  */
-function klevai_redirecciones_poner( $datos ) {
+function klevai_redirecciones_preparar( $datos ) {
 	$origen = klevai_redirecciones_normalizar_origen( isset( $datos['origen'] ) ? $datos['origen'] : '' );
 	if ( is_wp_error( $origen ) ) {
 		return $origen;
 	}
 
-	$destino = klevai_redirecciones_validar_destino( isset( $datos['destino'] ) ? $datos['destino'] : '' );
-	if ( is_wp_error( $destino ) ) {
-		return $destino;
-	}
-
 	$codigo = isset( $datos['codigo'] ) ? (int) $datos['codigo'] : 301;
-	if ( 301 !== $codigo && 302 !== $codigo ) {
+	if ( ! in_array( $codigo, array( 301, 302, 410 ), true ) ) {
 		$codigo = 301;
 	}
 
-	$antes   = klevai_opcion_foto( 'klevai_redirecciones' );
-	$valores = is_array( $antes ) ? $antes : array();
+	$destino = '';
+	if ( 410 !== $codigo ) {
+		$destino = klevai_redirecciones_validar_destino( isset( $datos['destino'] ) ? $datos['destino'] : '' );
+		if ( is_wp_error( $destino ) ) {
+			return $destino;
+		}
+	}
+
+	$valores = klevai_redirecciones_guardadas();
 
 	if ( ! array_key_exists( $origen, $valores ) && count( $valores ) >= klevai_redirecciones_max() ) {
 		return new WP_Error( 'klevai_redireccion', __( 'There are too many redirects already.', 'klevai-conector' ), array( 'status' => 400 ) );
@@ -177,30 +180,81 @@ function klevai_redirecciones_poner( $datos ) {
 		return new WP_Error( 'klevai_redireccion', __( 'Redirect loop or chain', 'klevai-conector' ), array( 'status' => 400 ) );
 	}
 
-	foreach ( $valores as $destino_existente ) {
-		$ruta_existente = '';
+	foreach ( $valores as $origen_existente => $destino_existente ) {
+		$ruta_existente = isset( $destino_existente['destino'] ) ? klevai_redirecciones_ruta_destino( $destino_existente['destino'] ) : '';
 
-		if ( isset( $destino_existente['destino'] ) ) {
-			$ruta_existente = klevai_redirecciones_ruta_destino( $destino_existente['destino'] );
-		}
-
-		if ( '' !== $ruta_existente && $ruta_existente === $origen ) {
+		if ( '' !== $ruta_existente && $ruta_existente === $origen && (string) $origen_existente !== $origen ) {
 			return new WP_Error( 'klevai_redireccion', __( 'Redirect loop or chain', 'klevai-conector' ), array( 'status' => 400 ) );
 		}
 	}
 
-	$valores[ $origen ] = array(
+	$entrada = array(
 		'destino' => $destino,
 		'codigo'  => $codigo,
 		'fecha'   => gmdate( 'c' ),
 	);
-
-	update_option( 'klevai_redirecciones', $valores, false );
+	// Sin parámetros: lo que venga detrás de «?» no se pasa al destino.
+	if ( ! empty( $datos['sin_parametros'] ) ) {
+		$entrada['sin_parametros'] = true;
+	}
 
 	return array(
-		'objeto'  => 'sitio',
-		'resumen' => sprintf( /* translators: %s: the old address that now redirects. */ __( 'Redirect added for /%s', 'klevai-conector' ), $origen ),
-		'antes'   => $antes,
+		'origen'   => $origen,
+		'entrada'  => $entrada,
+		'anterior' => isset( $valores[ $origen ] ) ? $valores[ $origen ] : null,
+	);
+}
+
+/**
+ * Cambia varias redirecciones de una vez (null = quitarla). Devuelve lo que había antes de cada una.
+ *
+ * @param array $cambios Origen => entrada o null.
+ * @return array Origen => entrada anterior o null.
+ */
+function klevai_redirecciones_escribir( $cambios ) {
+	$valores = klevai_redirecciones_guardadas();
+	$antes   = array();
+
+	foreach ( $cambios as $origen => $entrada ) {
+		$antes[ $origen ] = isset( $valores[ $origen ] ) ? $valores[ $origen ] : null;
+		if ( null === $entrada ) {
+			unset( $valores[ $origen ] );
+		} else {
+			$valores[ $origen ] = $entrada;
+		}
+	}
+
+	if ( empty( $valores ) ) {
+		delete_option( 'klevai_redirecciones' );
+	} else {
+		update_option( 'klevai_redirecciones', $valores, false );
+	}
+
+	return $antes;
+}
+
+/**
+ * Acción: guarda o cambia una redirección.
+ *
+ * @param array $datos Datos ya validados y saneados.
+ * @return array|WP_Error
+ */
+function klevai_redirecciones_poner( $datos ) {
+	$lista = klevai_redirecciones_preparar( $datos );
+	if ( is_wp_error( $lista ) ) {
+		return $lista;
+	}
+
+	$origen = $lista['origen'];
+	$antes  = klevai_redirecciones_escribir( array( $origen => $lista['entrada'] ) );
+
+	return array(
+		'objeto'  => 'redireccion:' . $origen,
+		'resumen' => 410 === $lista['entrada']['codigo']
+			? sprintf( /* translators: %s: address. */ __( 'Address /%s marked as gone (410)', 'klevai-conector' ), $origen )
+			: sprintf( /* translators: %s: the old address that now redirects. */ __( 'Redirect added for /%s', 'klevai-conector' ), $origen ),
+		'antes'   => array( 'entradas' => $antes ),
+		'despues' => array( 'entradas' => array( $origen => $lista['entrada'] ) ),
 	);
 }
 
@@ -216,42 +270,51 @@ function klevai_redirecciones_quitar( $datos ) {
 		return $origen;
 	}
 
-	$antes   = klevai_opcion_foto( 'klevai_redirecciones' );
-	$valores = is_array( $antes ) ? $antes : array();
-
-	if ( ! array_key_exists( $origen, $valores ) ) {
+	if ( ! array_key_exists( $origen, klevai_redirecciones_guardadas() ) ) {
 		return new WP_Error( 'klevai_no_existe', __( 'That redirect was not there.', 'klevai-conector' ), array( 'status' => 404 ) );
 	}
 
-	unset( $valores[ $origen ] );
-
-	if ( empty( $valores ) ) {
-		delete_option( 'klevai_redirecciones' );
-	} else {
-		update_option( 'klevai_redirecciones', $valores, false );
-	}
+	$antes = klevai_redirecciones_escribir( array( $origen => null ) );
 
 	return array(
-		'objeto'  => 'sitio',
+		'objeto'  => 'redireccion:' . $origen,
 		'resumen' => sprintf( /* translators: %s: the old address whose redirect was removed. */ __( 'Redirect removed for /%s', 'klevai-conector' ), $origen ),
-		'antes'   => $antes,
+		'antes'   => array( 'entradas' => $antes ),
+		'despues' => array( 'entradas' => array( $origen => null ) ),
 	);
 }
 
 /**
- * Deshacer: deja la opción de redirecciones como estaba.
+ * Deshacer: devuelve SOLO las redirecciones que tocó klevAI (las demás no se pisan) y se niega si
+ * alguien las ha cambiado después. Los cambios de antes de la 1.9.0 guardaban la opción entera.
  *
- * @param mixed $antes Foto de la opción antes de aplicar (o null).
- * @param array $datos Datos de la acción.
+ * @param mixed $antes   Lo que había.
+ * @param array $datos   Datos de la acción.
+ * @param array $despues Lo que dejó klevAI.
  * @return bool|WP_Error
  */
-function klevai_redirecciones_deshacer( $antes, $datos ) {
+function klevai_redirecciones_deshacer( $antes, $datos, $despues = array() ) {
 	unset( $datos );
 
-	$resultado = klevai_opcion_restaurar( 'klevai_redirecciones', $antes );
-	if ( is_wp_error( $resultado ) ) {
-		return $resultado;
+	if ( ! is_array( $antes ) || ! isset( $antes['entradas'] ) ) {
+		return klevai_opcion_restaurar( 'klevai_redirecciones', $antes );
 	}
+
+	$valores = klevai_redirecciones_guardadas();
+	if ( isset( $despues['entradas'] ) && is_array( $despues['entradas'] ) ) {
+		$cambiadas = array();
+		foreach ( $despues['entradas'] as $origen => $entrada ) {
+			$ahora = isset( $valores[ $origen ] ) ? $valores[ $origen ] : null;
+			if ( (string) wp_json_encode( $ahora ) !== (string) wp_json_encode( $entrada ) ) {
+				$cambiadas[] = '/' . $origen;
+			}
+		}
+		if ( $cambiadas ) {
+			return klevai_error_cambiado_despues( $cambiadas );
+		}
+	}
+
+	klevai_redirecciones_escribir( (array) $antes['entradas'] );
 
 	return true;
 }
@@ -271,17 +334,20 @@ function klevai_redirecciones_registrar_acciones() {
 					'max'         => 300,
 				),
 				'destino' => array(
-					'tipo'        => 'texto',
-					'obligatorio' => true,
-					'max'         => 500,
+					'tipo' => 'texto',
+					'max'  => 500,
 				),
 				'codigo'  => array(
 					'tipo'    => 'lista',
-					'valores' => array( 301, 302 ),
+					'valores' => array( 301, 302, 410 ),
+				),
+				'sin_parametros' => array(
+					'tipo' => 'booleano',
 				),
 			),
-			'aplicar'  => 'klevai_redirecciones_poner',
-			'deshacer' => 'klevai_redirecciones_deshacer',
+			'aplicar'       => 'klevai_redirecciones_poner',
+			'deshacer'      => 'klevai_redirecciones_deshacer',
+			'previsualizar' => 'klevai_redirecciones_previsualizar_poner',
 		)
 	);
 
@@ -295,8 +361,9 @@ function klevai_redirecciones_registrar_acciones() {
 					'max'         => 300,
 				),
 			),
-			'aplicar'  => 'klevai_redirecciones_quitar',
-			'deshacer' => 'klevai_redirecciones_deshacer',
+			'aplicar'       => 'klevai_redirecciones_quitar',
+			'deshacer'      => 'klevai_redirecciones_deshacer',
+			'previsualizar' => 'klevai_redirecciones_previsualizar_quitar',
 		)
 	);
 }
@@ -403,17 +470,28 @@ function klevai_redirecciones_aplicar() {
 
 	$entrada = $redirecciones[ $ruta ];
 	$destino = isset( $entrada['destino'] ) ? (string) $entrada['destino'] : '';
+	$codigo  = isset( $entrada['codigo'] ) ? (int) $entrada['codigo'] : 301;
+
+	// 410: la dirección ya no existe. Se enseña la página de «no encontrado» del tema con estado 410.
+	if ( 410 === $codigo ) {
+		global $wp_query;
+		if ( is_object( $wp_query ) ) {
+			$wp_query->set_404();
+		}
+		status_header( 410 );
+		nocache_headers();
+		return;
+	}
 
 	if ( '' === $destino ) {
 		return;
 	}
 
-	$codigo = isset( $entrada['codigo'] ) ? (int) $entrada['codigo'] : 301;
 	if ( 301 !== $codigo && 302 !== $codigo ) {
 		$codigo = 301;
 	}
 
-	$query = klevai_redirecciones_query_pedida();
+	$query = empty( $entrada['sin_parametros'] ) ? klevai_redirecciones_query_pedida() : '';
 
 	if ( '' !== $query ) {
 		$destino .= ( false === strpos( $destino, '?' ) ? '?' : '&' ) . $query;

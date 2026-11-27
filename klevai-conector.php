@@ -2,7 +2,7 @@
 /**
  * Plugin Name: klevAI Conector
  * Description: Connects your WordPress site with klevAI so it can manage SEO, structured data and Google tools for you, with a full change log you can undo.
- * Version: 1.8.0
+ * Version: 1.9.0
  * Requires at least: 6.2
  * Requires PHP: 7.4
  * Author: klevAI
@@ -17,7 +17,7 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-define('KLEVAI_VERSION', '1.8.0');
+define('KLEVAI_VERSION', '1.9.0');
 define('KLEVAI_ARCHIVO', __FILE__);
 define('KLEVAI_APP_ID', '6f1f6c5e-6b2a-4c43-9b5b-2c6a1e7d4f10');
 

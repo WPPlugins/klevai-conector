@@ -72,121 +72,10 @@ function klevai_seo_registrar_accion() {
 				'tipo' => 'url',
 			),
 		),
-		'aplicar'  => 'klevai_seo_aplicar',
-		'deshacer' => 'klevai_seo_deshacer',
+		'previsualizar' => 'klevai_seo_previsualizar',
+		'aplicar'       => 'klevai_seo_aplicar',
+		'deshacer'      => 'klevai_seo_deshacer',
 	) );
-}
-
-/**
- * Applies seo.meta for the current post/page.
- *
- * @param array $datos Validated action data.
- * @return array|WP_Error
- */
-function klevai_seo_aplicar( $datos ) {
-	$post_id = isset( $datos['post_id'] ) ? (int) $datos['post_id'] : 0;
-	if ( ! $post_id && ! empty( $datos['url'] ) ) {
-		$post_id = url_to_postid( $datos['url'] );
-	}
-
-	if ( ! $post_id ) {
-		return new WP_Error( 'klevai_seo', __( 'The URL does not point to any published page or post.', 'klevai-conector' ), array( 'status' => 404 ) );
-	}
-
-	$post = klevai_post_valido( $post_id );
-	if ( is_wp_error( $post ) ) {
-		return $post;
-	}
-
-	$post_id = (int) $post->ID;
-	$plugin  = klevai_plugin_seo();
-
-	if ( '' === $plugin ) {
-		return klevai_seo_aplicar_sin_plugin( $post_id, $datos );
-	}
-	if ( 'yoast' === $plugin ) {
-		return klevai_seo_aplicar_yoast( $post_id, $datos );
-	}
-	if ( 'rankmath' === $plugin ) {
-		return klevai_seo_aplicar_rankmath( $post_id, $datos );
-	}
-	if ( 'aioseo' === $plugin ) {
-		return klevai_seo_aplicar_aioseo( $post_id, $datos );
-	}
-
-	return new WP_Error( 'klevai_seo', __( 'Unknown SEO plugin.', 'klevai-conector' ) );
-}
-
-/**
- * Yoast implementation.
- */
-function klevai_seo_aplicar_yoast( $post_id, $datos ) {
-	$mapa = array(
-		'titulo'        => '_yoast_wpseo_title',
-		'descripcion'   => '_yoast_wpseo_metadesc',
-		'palabra_clave' => '_yoast_wpseo_focuskw',
-		'canonical'     => '_yoast_wpseo_canonical',
-		'imagen_redes'  => '_yoast_wpseo_opengraph-image',
-	);
-
-	$claves = array();
-	foreach ( $mapa as $campo => $clave ) {
-		if ( array_key_exists( $campo, $datos ) ) {
-			$claves[] = $clave;
-		}
-	}
-	if ( array_key_exists( 'noindex', $datos ) ) {
-		$claves[] = '_yoast_wpseo_meta-robots-noindex';
-	}
-
-	$foto = klevai_meta_foto( $post_id, $claves );
-
-	foreach ( $mapa as $campo => $clave ) {
-		if ( array_key_exists( $campo, $datos ) ) {
-			update_post_meta( $post_id, $clave, $datos[ $campo ] );
-		}
-	}
-	if ( array_key_exists( 'noindex', $datos ) ) {
-		update_post_meta( $post_id, '_yoast_wpseo_meta-robots-noindex', $datos['noindex'] ? '1' : '2' );
-	}
-
-	return klevai_seo_respuesta_post( $post_id, $foto, $datos );
-}
-
-/**
- * Rank Math implementation.
- */
-function klevai_seo_aplicar_rankmath( $post_id, $datos ) {
-	$mapa = array(
-		'titulo'        => 'rank_math_title',
-		'descripcion'   => 'rank_math_description',
-		'palabra_clave' => 'rank_math_focus_keyword',
-		'canonical'     => 'rank_math_canonical_url',
-		'imagen_redes'  => 'rank_math_facebook_image',
-	);
-
-	$claves = array();
-	foreach ( $mapa as $campo => $clave ) {
-		if ( array_key_exists( $campo, $datos ) ) {
-			$claves[] = $clave;
-		}
-	}
-	if ( array_key_exists( 'noindex', $datos ) ) {
-		$claves[] = 'rank_math_robots';
-	}
-
-	$foto = klevai_meta_foto( $post_id, $claves );
-
-	foreach ( $mapa as $campo => $clave ) {
-		if ( array_key_exists( $campo, $datos ) ) {
-			update_post_meta( $post_id, $clave, $datos[ $campo ] );
-		}
-	}
-	if ( array_key_exists( 'noindex', $datos ) ) {
-		update_post_meta( $post_id, 'rank_math_robots', $datos['noindex'] ? array( 'noindex' ) : array( 'index' ) );
-	}
-
-	return klevai_seo_respuesta_post( $post_id, $foto, $datos );
 }
 
 /**
@@ -194,7 +83,7 @@ function klevai_seo_aplicar_rankmath( $post_id, $datos ) {
  */
 function klevai_seo_aplicar_aioseo( $post_id, $datos ) {
 	if ( ! class_exists( 'AIOSEO\Plugin\Common\Models\Post' ) ) {
-		return klevai_seo_aplicar_sin_plugin( $post_id, $datos );
+		return new WP_Error( 'klevai_seo', __( 'AIOSEO is not available.', 'klevai-conector' ) );
 	}
 
 	$modelo = \AIOSEO\Plugin\Common\Models\Post::getPost( $post_id );
@@ -235,66 +124,22 @@ function klevai_seo_aplicar_aioseo( $post_id, $datos ) {
 }
 
 /**
- * No-plugin implementation.
+ * Undoes seo.meta on AIOSEO (its own model, not post metas).
  */
-function klevai_seo_aplicar_sin_plugin( $post_id, $datos ) {
-	$actual = get_post_meta( $post_id, '_klevai_seo', true );
-	if ( ! is_array( $actual ) ) {
-		$actual = array();
+function klevai_seo_deshacer_aioseo( $post_id, $antes ) {
+	if ( ! class_exists( 'AIOSEO\Plugin\Common\Models\Post' ) ) {
+		return new WP_Error( 'klevai_seo', __( 'AIOSEO is not available.', 'klevai-conector' ) );
 	}
-
-	$foto = klevai_meta_foto( $post_id, array( '_klevai_seo' ) );
-
-	$nuevo = $actual;
-	$mapa  = array(
-		'titulo'        => 'titulo',
-		'descripcion'   => 'descripcion',
-		'palabra_clave' => 'palabra_clave',
-		'canonical'     => 'canonical',
-		'noindex'       => 'noindex',
-		'imagen_redes'  => 'imagen_redes',
-	);
-	foreach ( $mapa as $campo_datos => $campo_meta ) {
-		if ( array_key_exists( $campo_datos, $datos ) ) {
-			$nuevo[ $campo_meta ] = $datos[ $campo_datos ];
-		}
+	$modelo = \AIOSEO\Plugin\Common\Models\Post::getPost( $post_id );
+	if ( empty( $modelo ) ) {
+		return new WP_Error( 'klevai_seo', __( 'AIOSEO model not found.', 'klevai-conector' ) );
 	}
-
-	update_post_meta( $post_id, '_klevai_seo', $nuevo );
-
-	return klevai_seo_respuesta_post( $post_id, $foto, $datos );
-}
-
-/**
- * Undoes seo.meta.
- */
-function klevai_seo_deshacer( $antes, $datos ) {
-	$post_id = isset( $datos['post_id'] ) ? (int) $datos['post_id'] : 0;
-	if ( ! $post_id && isset( $antes['post_id'] ) ) {
-		$post_id = (int) $antes['post_id'];
+	foreach ( $antes as $campo => $valor ) {
+		$modelo->$campo = $valor;
 	}
-	if ( ! $post_id ) {
-		return new WP_Error( 'klevai_seo', __( 'Missing post ID.', 'klevai-conector' ) );
-	}
+	$modelo->save();
 
-	unset( $antes['post_id'] );
-
-	if ( array_key_exists( 'og_image_type', $antes ) || array_key_exists( 'robots_noindex', $antes ) || array_key_exists( 'keyphrases', $antes ) ) {
-		if ( ! class_exists( 'AIOSEO\Plugin\Common\Models\Post' ) ) {
-			return new WP_Error( 'klevai_seo', __( 'AIOSEO is not available.', 'klevai-conector' ) );
-		}
-		$modelo = \AIOSEO\Plugin\Common\Models\Post::getPost( $post_id );
-		if ( empty( $modelo ) ) {
-			return new WP_Error( 'klevai_seo', __( 'AIOSEO model not found.', 'klevai-conector' ) );
-		}
-		foreach ( $antes as $campo => $valor ) {
-			$modelo->$campo = $valor;
-		}
-		$modelo->save();
-		return true;
-	}
-
-	return klevai_meta_restaurar( $post_id, $antes );
+	return true;
 }
 
 /**

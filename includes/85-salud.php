@@ -252,6 +252,9 @@ function klevai_salud_leer_seo( $post_id, $plugin ) {
 	} elseif ( 'rankmath' === $plugin ) {
 		$titulo      = get_post_meta( $post_id, 'rank_math_title', true );
 		$descripcion = get_post_meta( $post_id, 'rank_math_description', true );
+	} elseif ( 'seopress' === $plugin ) {
+		$titulo      = get_post_meta( $post_id, '_seopress_titles_title', true );
+		$descripcion = get_post_meta( $post_id, '_seopress_titles_desc', true );
 	} elseif ( 'aioseo' === $plugin ) {
 		if ( ! class_exists( 'AIOSEO\Plugin\Common\Models\Post' ) ) {
 			return array(

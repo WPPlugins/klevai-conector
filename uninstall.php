@@ -6,11 +6,14 @@ if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) {
 $klevai_opciones = array(
     'klevai_registro',
     'klevai_registro_ultimo',
+    'klevai_registro_db',
+    'klevai_cloudflare',
     'klevai_conexion',
     'klevai_verificacion',
     'klevai_analytics_id',
     'klevai_schema_sitio',
     'klevai_redirecciones',
+    'klevai_fragmentos',
     'klevai_hreflang',
     'klevai_indexnow',
     'klevai_indexnow_cola',
@@ -52,6 +55,11 @@ $klevai_metas = array(
     '_klevai_landing_ruta',
     '_klevai_landing_slug',
     '_klevai_contenido_previo',
+    '_klevai_ppc',
+    '_klevai_variante',
+    '_klevai_relacionados',
+    '_klevai_bloque_ppc',
+    '_klevai_textos_previos',
 );
 
 foreach ( $klevai_metas as $klevai_meta ) {
@@ -59,7 +67,7 @@ foreach ( $klevai_metas as $klevai_meta ) {
 }
 
 // Título, descripción y noindex de categorías que puso klevAI cuando la web no tiene plugin de SEO.
-foreach ( array( '_klevai_title', '_klevai_description', '_klevai_noindex' ) as $klevai_meta ) {
+foreach ( array( '_klevai_title', '_klevai_description', '_klevai_noindex', '_klevai_textos_previos', '_klevai_bloque_ppc' ) as $klevai_meta ) {
     delete_metadata( 'term', 0, $klevai_meta, '', true );
 }
 
@@ -75,3 +83,9 @@ $klevai_contactos = get_posts(
 foreach ( $klevai_contactos as $klevai_contacto ) {
     wp_delete_post( $klevai_contacto, true );
 }
+
+// Registro de cambios de klevAI (tabla propia desde la 1.9.0).
+global $wpdb;
+$klevai_tabla = $wpdb->prefix . 'klevai_registro';
+// phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.DirectDatabaseQuery.SchemaChange, WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+$wpdb->query( "DROP TABLE IF EXISTS {$klevai_tabla}" );

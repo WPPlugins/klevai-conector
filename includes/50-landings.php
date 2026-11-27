@@ -244,8 +244,9 @@ function klevai_landing_publicar_deshacer( $antes, $datos ) {
 	$seo_antes = isset( $antes['seo_antes'] ) && is_array( $antes['seo_antes'] ) ? $antes['seo_antes'] : array();
 
 	if ( 'creado' === $modo ) {
-		if ( false === wp_delete_post( $post_id, true ) ) {
-			return new WP_Error( 'klevai_landing', __( 'Could not delete the landing page.', 'klevai-conector' ) );
+		// Never deleted for good: it goes to the trash, where it can be recovered.
+		if ( ! wp_trash_post( $post_id ) ) {
+			return new WP_Error( 'klevai_landing', __( 'Could not move the landing page to the trash.', 'klevai-conector' ) );
 		}
 
 		return true;

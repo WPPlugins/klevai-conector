@@ -47,6 +47,15 @@ function klevai_cache_detectados() {
     if ( class_exists( 'autoptimizeCache' ) ) {
         $detectados[] = 'autoptimize';
     }
+    if ( false !== has_action( 'swcfpc_purge_cache' ) ) {
+        $detectados[] = 'super-page-cache';
+    }
+    if ( function_exists( 'WP_Optimize' ) || class_exists( 'WPO_Page_Cache' ) ) {
+        $detectados[] = 'wp-optimize';
+    }
+    if ( function_exists( 'klevai_cloudflare_configurado' ) && klevai_cloudflare_configurado() ) {
+        $detectados[] = 'cloudflare-klevai';
+    }
     return $detectados;
 }
 
@@ -82,12 +91,38 @@ function klevai_cache_vaciar( $nombre, $datos ) {
     if ( 0 === strpos( $nombre, 'indexnow.' )
         || 0 === strpos( $nombre, 'formularios.' )
         || 0 === strpos( $nombre, 'errores404.' )
+        || 0 === strpos( $nombre, 'cache.' )
         || 'panel.sugerencias' === $nombre ) {
         return;
     }
 
-    $post_id  = isset( $datos['post_id'] ) ? absint( $datos['post_id'] ) : 0;
-    $todo     = ( $post_id <= 0 );
+    $post_id = isset( $datos['post_id'] ) ? absint( $datos['post_id'] ) : 0;
+    // Página de Elementor: primero su CSS (solo el suyo), después su caché de página.
+    if ( $post_id && function_exists( 'klevai_es_elementor' ) && klevai_es_elementor( $post_id ) ) {
+        klevai_elementor_css_regenerar( $post_id );
+    }
+    $hecho = klevai_cache_purgar( $post_id, $post_id <= 0 );
+
+    update_option(
+        'klevai_cache_ultima',
+        array(
+            'fecha'    => gmdate( 'c' ),
+            'accion'   => sanitize_text_field( (string) $nombre ),
+            'post_id'  => $post_id,
+            'vaciadas' => $hecho['vaciadas'],
+            'fallos'   => $hecho['fallos'],
+        ),
+        false
+    );
+}
+
+/**
+ * Vacía la caché de página de un contenido ($todo = false) o de toda la web, en todos los plugins
+ * detectados. Devuelve qué se ha vaciado y qué ha fallado. Nunca toca la caché global de Elementor.
+ */
+function klevai_cache_purgar( $post_id, $todo ) {
+    $post_id  = absint( $post_id );
+    $todo     = (bool) $todo;
     $vaciadas = array();
     $fallos   = array();
 
@@ -190,6 +225,45 @@ function klevai_cache_vaciar( $nombre, $datos ) {
         klevai_cache_apuntar_error( 'cloudflare', $e );
     }
 
+    // Super Page Cache (WP Cloudflare Super Page Cache).
+    try {
+        if ( false !== has_action( 'swcfpc_purge_cache' ) ) {
+            if ( $todo ) {
+                do_action( 'swcfpc_purge_cache' );
+            } else {
+                do_action( 'swcfpc_purge_cache', array( get_permalink( $post_id ) ) );
+            }
+            $vaciadas[] = 'super-page-cache';
+        }
+    } catch ( \Throwable $e ) {
+        $fallos[] = 'super-page-cache';
+        klevai_cache_apuntar_error( 'super-page-cache', $e );
+    }
+
+    // WP-Optimize.
+    try {
+        if ( $todo && function_exists( 'WP_Optimize' ) && is_object( WP_Optimize()->get_page_cache() ) ) {
+            WP_Optimize()->get_page_cache()->purge();
+            $vaciadas[] = 'wp-optimize';
+        } elseif ( ! $todo && class_exists( 'WPO_Page_Cache' ) && method_exists( 'WPO_Page_Cache', 'delete_single_post_cache' ) ) {
+            WPO_Page_Cache::delete_single_post_cache( $post_id );
+            $vaciadas[] = 'wp-optimize';
+        }
+    } catch ( \Throwable $e ) {
+        $fallos[] = 'wp-optimize';
+        klevai_cache_apuntar_error( 'wp-optimize', $e );
+    }
+
+    // Cloudflare con la clave guardada en klevAI (si la web no tiene el plugin de Cloudflare).
+    if ( function_exists( 'klevai_cloudflare_purgar' ) && klevai_cloudflare_configurado() ) {
+        $cf = klevai_cloudflare_purgar( $todo ? array() : array( get_permalink( $post_id ) ), $todo );
+        if ( true === $cf ) {
+            $vaciadas[] = 'cloudflare-klevai';
+        } else {
+            $fallos[] = 'cloudflare-klevai';
+        }
+    }
+
     // Breeze.
     try {
         if ( false !== has_action( 'breeze_clear_all_cache' ) ) {
@@ -250,16 +324,9 @@ function klevai_cache_vaciar( $nombre, $datos ) {
         }
     }
 
-    update_option(
-        'klevai_cache_ultima',
-        array(
-            'fecha'    => gmdate( 'c' ),
-            'accion'   => sanitize_text_field( (string) $nombre ),
-            'post_id'  => $post_id,
-            'vaciadas' => $vaciadas,
-            'fallos'   => $fallos,
-        ),
-        false
+    return array(
+        'vaciadas' => array_values( array_unique( $vaciadas ) ),
+        'fallos'   => array_values( array_unique( $fallos ) ),
     );
 }
 
